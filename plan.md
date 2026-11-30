@@ -79,6 +79,10 @@ Deployment: the live site runs the opt-in consent version deployed on 2026-11-02
 
 Shipped: `npm run metrics` (dry run by default, `--write` to apply) and the weekly workflow `.github/workflows/metrics.yml` (Mondays 07:00 UTC) that refreshes the `metrics` numbers from OpenAlex, GitHub, Zenodo and PyPI and commits them to `main` as `github-actions[bot]`, after `validate` and the unit tests. Owner decision of 2026-11-24: metrics are objective data, not content under review, so the job commits them itself. Guards keep a recorded value when a source fails or looks wrong; failures go into the `metrics-check` issue. `downloads` items now carry the Zenodo `record` or the PyPI `package` they are fetched from. A push with `GITHUB_TOKEN` does not trigger CI or deploy, so refreshed numbers go live at the next deploy. See `specs.md` section 5.4.
 
+## FAIR levels page (2026-11-30)
+
+Shipped (not yet pushed or deployed): the page `/levels` and its file-based content in `content/levels/` (generic stages, three synthetic domains: environment, health, biodiversity, and a copyable `_template`). Owner decisions of 2026-11-30: percentages are kept but always written as illustrative ("approx."), never as FAIR scores; any two levels can be compared; example data is invented and every fictional DOI or ORCID-like id is marked fake in the files and with a badge in the page. Tests were written first (unit tests for the schema, loader, identifier rules, diff, view and state; end-to-end tests for the page). Spanish text was written by the build agent and needs the owner's review. See `specs.md` section 5.9.
+
 ## Owner decisions still open
 
 See `specs.md` section 18 (repository URL, Spanish review, deploy workflow) and section 19 (deviations and deferred items).

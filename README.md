@@ -86,6 +86,32 @@ facts recorded in `content/tools/*.yaml`; there is no extra content file. The se
 the query string (`?tools=a,b,c`). `features.compare` in `content/site.yaml` shows or hides the
 links from the home page and from the tool pages. See `specs.md`, section 6.
 
+## FAIR levels
+
+The page `/levels` is a workshop illustration: the same small, invented dataset at six illustrative
+FAIR maturity levels (approx. 0, 10, 30, 50, 80 and 100%), with the files of each level, what
+changed between levels, an effort tag for each change, and a comparison of any two levels. The
+percentages are references, not FAIR scores: FAIR has no official 0-100 scale. See `specs.md`,
+section 5.9. `features.levels` in `content/site.yaml` shows or hides the navigation item and the
+home link.
+
+### How to add a domain
+
+A domain is a folder in `content/levels/` with the real files of each level and one `domain.yaml`.
+No code changes are needed.
+
+1. Copy `content/levels/_template` to `content/levels/<domain-id>`.
+2. Edit `domain.yaml` (names and descriptions in English and Spanish, `based_on`) and replace the
+   files in the folders `p00`, `p10`, `p30`, `p50`, `p80` and `p100`. The files can be `csv`,
+   `json`, `md`, `txt`, `yaml` or `xml`, up to 8 KB each. A README alone is a valid level.
+3. List every file in `domain.yaml` with its `kind` and a bilingual `caption`, and list the changes
+   of each level after the first with their `effort` (`low`, `medium`, `high`).
+4. Use only fictional identifiers: DOIs with the test prefix `10.5072` and the word "fake" next to
+   them, ORCID-like ids `0000-0000-0000-000X`, and `example.org` or `example.com` addresses.
+5. Run `npm run validate`.
+
+`content/levels/_template/README.md` has the full list of rules.
+
 ## Metrics
 
 An entry may record citation, GitHub and download numbers in an optional `metrics` block of its

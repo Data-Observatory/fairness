@@ -43,6 +43,10 @@ the home link on or off.
 page compares the facts recorded in each tool file, so a fact that is missing in a file shows as
 "Not recorded" there. See `specs.md`, section 6.
 
+`features.levels` turns the navigation item and the home link of the FAIR levels page (`/levels`) on
+or off. To add a domain to that page, see `content/levels/_template/README.md` and `specs.md`,
+section 5.9.
+
 ## Changelog
 
 `content/changelog.yaml` is a hand-maintained list of the changes a visitor can see. It feeds the

@@ -2,6 +2,10 @@
 # privacy and consent. Not for code refactors. Newest first; several entries may share a date.
 # Add the date as YYYY-MM-DD, the text in both languages, and optionally the ids of the entries
 # (files in content/tools) the change refers to.
+- date: 2026-11-30
+  text:
+    en: A page "FAIR levels" was added at /levels. It shows the same invented example dataset at six illustrative FAIR maturity levels, what changes between levels and how much work each step takes, and it compares any two levels. The percentages are references for a workshop, not FAIR scores.
+    es: Se agregó la página "Niveles FAIR" en /levels. Muestra el mismo conjunto de datos de ejemplo, inventado, en seis niveles ilustrativos de madurez FAIR, qué cambia entre niveles y cuánto trabajo requiere cada paso, y permite comparar dos niveles cualesquiera. Los porcentajes son referencias para un taller, no puntajes FAIR.
 - date: 2026-11-24
   text:
     en: Entries now show citation, GitHub and download numbers where they are available, with the source and the date checked. They are recorded facts, not a ranking.
