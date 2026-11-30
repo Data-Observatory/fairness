@@ -115,6 +115,32 @@ export function lintContent(content: Content): Violation[] {
 	lintFile('content/wizard.yaml', content.wizard);
 	lintFile('content/changelog.yaml', content.changelog);
 	for (const tool of content.tools) lintFile(`content/tools/${tool.id}.yaml`, tool);
+
+	// FAIR levels: the wording of levels.yaml and domain.yaml, shaped like the YAML so the paths
+	// match. The text of the dataset files is data, not wording, and is not linted.
+	if (content.levels) {
+		const { effort, stages, domains } = content.levels;
+		lintFile('content/levels/levels.yaml', {
+			effort,
+			stages: stages.map(({ percent, name, summary }) => ({ percent, name, summary }))
+		});
+		for (const domain of domains) {
+			lintFile(`content/levels/${domain.id}/domain.yaml`, {
+				name: domain.name,
+				description: domain.description,
+				based_on: domain.basedOn,
+				stages: Object.fromEntries(
+					domain.stages.map((stage) => [
+						stage.id,
+						{
+							files: stage.files.map(({ path, kind, caption }) => ({ path, kind, caption })),
+							changes: stage.changes
+						}
+					])
+				)
+			});
+		}
+	}
 	return violations;
 }
 

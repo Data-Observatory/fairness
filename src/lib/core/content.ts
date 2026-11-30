@@ -3,8 +3,10 @@ import { z } from 'zod';
 import {
 	caveatsSchema,
 	changelogSchema,
+	domainSchema,
 	finderSchema,
 	isIsoDate,
+	levelsSchema,
 	sectionsSchema,
 	siteSchema,
 	taxonomySchema,
@@ -22,6 +24,15 @@ import {
 	type Wizard
 } from './schema.ts';
 import { localIsoDate } from './freshness.ts';
+import {
+	LEVELS_DIR,
+	LEVELS_FILE,
+	buildLevels,
+	domainFolders,
+	levelsFiles,
+	type DomainInput,
+	type Levels
+} from './levels.ts';
 
 export type Issue = { file: string; path: string; message: string };
 
@@ -36,6 +47,8 @@ export type Content = {
 	changelog: Changelog;
 	/** Sorted by id (plain string order). */
 	tools: Tool[];
+	/** The FAIR levels page content; undefined when content/levels does not exist. */
+	levels: Levels | undefined;
 };
 
 export type LoadOptions = {
@@ -169,6 +182,8 @@ export function loadContent(files: Record<string, string>, options: LoadOptions 
 	// Anything under content/ that is not a known file or content/tools/<name>.yaml is a mistake
 	// (a typo in a file name would otherwise be silently ignored).
 	for (const file of Object.keys(files).sort()) {
+		// content/levels/ has its own layout, checked file by file in levels.ts.
+		if (file.startsWith(`${LEVELS_DIR}/`)) continue;
 		if (file.startsWith('content/') && !KNOWN_FILES.has(file) && !TOOL_FILE.test(file)) {
 			add(
 				file,
@@ -198,6 +213,17 @@ export function loadContent(files: Record<string, string>, options: LoadOptions 
 		if (tool) tools.push({ file, tool });
 	}
 
+	// FAIR levels: only when the folder has files (the feature is optional).
+	let levelsYaml: ReturnType<typeof load<typeof levelsSchema>>;
+	const domainInputs: DomainInput[] = [];
+	if (levelsFiles(files).length > 0) {
+		levelsYaml = load(LEVELS_FILE, levelsSchema);
+		for (const folder of domainFolders(files)) {
+			const file = `${LEVELS_DIR}/${folder}/domain.yaml`;
+			domainInputs.push({ file, folder, data: load(file, domainSchema) });
+		}
+	}
+
 	const loaded: { file: string; data: unknown }[] = [
 		{ file: SITE, data: site },
 		{ file: TAXONOMY, data: taxonomy },
@@ -206,7 +232,9 @@ export function loadContent(files: Record<string, string>, options: LoadOptions 
 		{ file: CAVEATS, data: caveats },
 		{ file: WIZARD, data: wizard },
 		{ file: CHANGELOG, data: changelog },
-		...tools.map(({ file, tool }) => ({ file, data: tool }))
+		...tools.map(({ file, tool }) => ({ file, data: tool })),
+		{ file: LEVELS_FILE, data: levelsYaml },
+		...domainInputs.map(({ file, data }) => ({ file, data }))
 	];
 
 	// Locales: declared in site.yaml, required and exclusive on every localized field.
@@ -430,6 +458,19 @@ export function loadContent(files: Record<string, string>, options: LoadOptions 
 		});
 	}
 
+	// FAIR levels: file layout, stages, files, changes and fictional identifiers.
+	const levels =
+		levelsFiles(files).length > 0
+			? buildLevels({
+					files,
+					levels: levelsYaml,
+					domains: domainInputs,
+					// Only report unknown tool ids when every tool file loaded.
+					toolIds: tools.length === toolFiles.length ? toolIds : undefined,
+					add
+				})
+			: undefined;
+
 	if (issues.length > 0) throw new ContentError(issues);
 
 	return {
@@ -440,7 +481,8 @@ export function loadContent(files: Record<string, string>, options: LoadOptions 
 		caveats: caveats!,
 		wizard: wizard!,
 		changelog: changelog!,
-		tools: tools.map(({ tool }) => tool).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+		tools: tools.map(({ tool }) => tool).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
+		levels
 	};
 }
 
@@ -449,10 +491,11 @@ let cached: Content | undefined;
 /** Loads the real YAML files under content/ bundled at build time. Throws ContentError when invalid. */
 export function getContent(): Content {
 	if (cached) return cached;
-	const modules = import.meta.glob('/content/**/*.yaml', { query: '?raw', eager: true }) as Record<
-		string,
-		{ default: string }
-	>;
+	// The YAML files, plus the dataset files of the FAIR levels (read as text, never run).
+	const modules = import.meta.glob(
+		['/content/**/*.yaml', '/content/levels/**/*.{csv,json,md,txt,xml}'],
+		{ query: '?raw', eager: true }
+	) as Record<string, { default: string }>;
 	const files: Record<string, string> = {};
 	for (const [path, module] of Object.entries(modules)) {
 		files[path.replace(/^\//, '')] = module.default;

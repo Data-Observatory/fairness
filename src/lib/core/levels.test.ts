@@ -239,14 +239,14 @@ describe('levels: localized text', () => {
 		const files = mutate(base, RIVER, (doc) => {
 			delete doc.stages.p00.files[0].caption.es;
 		});
-		expect(issuesOf(files)).toContainEqual(issue(RIVER, 'stages.p00.files.0.caption'));
+		expect(issuesOf(files)).toContainEqual(issue(RIVER, 'stages.p00.files.0.caption.es'));
 	});
 
 	it('requires a Spanish stage name', () => {
 		const files = mutate(base, LEVELS, (doc) => {
 			delete doc.stages[0].name.es;
 		});
-		expect(issuesOf(files)).toContainEqual(issue(LEVELS, 'stages.0.name'));
+		expect(issuesOf(files)).toContainEqual(issue(LEVELS, 'stages.0.name.es'));
 	});
 
 	it('rejects a TODO placeholder in the Spanish text of a change', () => {

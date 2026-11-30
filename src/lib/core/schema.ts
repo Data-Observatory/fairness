@@ -60,7 +60,9 @@ export const siteSchema = z.strictObject({
 		finderTable: z.boolean(),
 		statusFilter: z.boolean(),
 		wizard: z.boolean(),
-		compare: z.boolean()
+		compare: z.boolean(),
+		/** The FAIR levels page. Off only when false: the page also needs content/levels. */
+		levels: z.boolean().optional()
 	}),
 	verification: z.strictObject({
 		staleAfterDays: z.number().int().positive()
@@ -324,3 +326,80 @@ export const toolSchema = z
 		}
 	});
 export type Tool = z.infer<typeof toolSchema>;
+
+/* levels/levels.yaml and levels/<domain>/domain.yaml */
+
+export const EFFORTS = ['low', 'medium', 'high'] as const;
+export type Effort = (typeof EFFORTS)[number];
+
+export const LEVEL_FILE_KINDS = [
+	'data',
+	'readme',
+	'metadata',
+	'dictionary',
+	'license',
+	'identifier',
+	'other'
+] as const;
+export type LevelFileKind = (typeof LEVEL_FILE_KINDS)[number];
+
+/** File extensions allowed for the dataset files of a stage. */
+export const LEVEL_FILE_EXTENSIONS = ['csv', 'json', 'md', 'txt', 'yaml', 'xml'] as const;
+
+/** Largest dataset file, in bytes. Files are shown in the page, so they stay small. */
+export const MAX_LEVEL_FILE_BYTES = 8192;
+
+/** A file name inside a stage folder: no folders, no leading dot. */
+const levelFilePath = z
+	.string()
+	.regex(/^[A-Za-z0-9][A-Za-z0-9._-]*$/, { message: 'must be a file name without folders' });
+
+/**
+ * The generic stages shared by every domain. The percentages are illustrative references, never
+ * scores: they are written by the page ("approx."), not in any text of the content.
+ */
+export const levelsSchema = z.strictObject({
+	effort: z.strictObject({ low: localized, medium: localized, high: localized }),
+	stages: z
+		.array(
+			z.strictObject({
+				percent: z.number().int().min(0).max(100),
+				name: localized,
+				summary: localized
+			})
+		)
+		.min(2)
+});
+export type LevelsYaml = z.infer<typeof levelsSchema>;
+
+const levelFileSchema = z.strictObject({
+	path: levelFilePath,
+	kind: z.enum(LEVEL_FILE_KINDS),
+	caption: localized,
+	/** Path of the file this one replaces in the previous stage (a rename). */
+	replaces: levelFilePath.optional()
+});
+
+const levelChangeSchema = z.strictObject({
+	text: localized,
+	effort: z.enum(EFFORTS),
+	work: localized,
+	tools: z.array(text).min(1).optional(),
+	/** Files touched by the change, from this stage or the previous one. */
+	files: z.array(levelFilePath).min(1).optional()
+});
+
+export const domainSchema = z.strictObject({
+	id: kebabId,
+	name: localized,
+	description: localized,
+	based_on: z.strictObject({ text: localized, url: httpsUrl.optional() }).optional(),
+	stages: z.record(
+		z.string(),
+		z.strictObject({
+			files: z.array(levelFileSchema).min(1),
+			changes: z.array(levelChangeSchema).optional()
+		})
+	)
+});
+export type DomainYaml = z.infer<typeof domainSchema>;
