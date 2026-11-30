@@ -270,13 +270,15 @@
 					<p class="mt-2 max-w-3xl text-sm text-zinc-700">{m.levels_compare_intro()}</p>
 					<div class="mt-4 flex flex-wrap gap-x-6 gap-y-3">
 						{#each [{ name: 'a', label: m.levels_compare_a() }, { name: 'b', label: m.levels_compare_b() }] as field (field.name)}
-							<label class="flex flex-col gap-1 text-sm font-medium text-zinc-900">
+							<label
+								class="flex w-full max-w-full flex-col gap-1 text-sm font-medium text-zinc-900 sm:w-auto"
+							>
 								{field.label}
 								<select
 									name={field.name}
 									value={selection[field.name as 'a' | 'b']}
 									onchange={(event) => choose({ [field.name]: event.currentTarget.value })}
-									class="rounded-lg bg-white px-3 py-2 text-sm font-normal text-zinc-900 ring-1 ring-zinc-400"
+									class="w-full max-w-full rounded-lg bg-white px-3 py-2 text-sm font-normal text-zinc-900 ring-1 ring-zinc-400"
 								>
 									{#each levels.stages as item (item.id)}
 										<option value={item.id}>

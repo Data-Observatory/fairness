@@ -96,9 +96,9 @@
 
 <div class="flex min-h-screen flex-col bg-white">
 	<ConsentBanner />
-	<header class="sticky top-0 z-40 flex w-full justify-center py-6 print:hidden">
+	<header class="sticky top-0 z-40 flex w-full justify-center px-4 py-6 print:hidden">
 		<nav
-			class="flex h-14 items-center gap-1 rounded-full bg-white p-1 shadow-sm ring-1 ring-zinc-200"
+			class="flex min-h-14 max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl bg-white p-1 shadow-sm ring-1 ring-zinc-200 sm:rounded-full"
 		>
 			<a
 				href={localized(resolve('/'))}
