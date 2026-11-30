@@ -60,10 +60,10 @@ references:
   - title: FAIR enough API documentation (Swagger UI)
     url: https://api.fair-enough.semanticscience.org/docs
 metrics:
-  checked: 2026-11-24
+  checked: 2026-11-30
   github:
     stars: 8
-    forks: 5
+    forks: 4
     contributors: 2
     last_push: 2023-07-17
     last_release:

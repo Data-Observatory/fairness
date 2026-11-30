@@ -50,10 +50,10 @@ references:
   - title: FAIR software checklist, version v0.2
     url: https://fairsoftwarechecklist.net/v0.2/
 metrics:
-  checked: 2026-11-24
+  checked: 2026-11-30
   github:
     stars: 6
-    forks: 3
+    forks: 2
     contributors: 3
     last_push: 2023-11-09
     last_release:
