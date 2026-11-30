@@ -1,0 +1,24 @@
+{
+  "title": "Blood pressure readings at two community clinics, April 2021",
+  "creators": [
+    {
+      "name": "Example, B."
+    }
+  ],
+  "publication_year": 2021,
+  "description": "One blood pressure reading per visit at two fictional community clinics. The participants are invented.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "blood pressure",
+    "community clinic",
+    "survey"
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "landing_page": "https://data.example.org/health/clinic-blood-pressure-2021",
+  "note": "Synthetic example for a FAIR workshop",
+  "access_conditions": "Open, because the data are synthetic. Real clinical data would need ethics approval and a data access agreement."
+}

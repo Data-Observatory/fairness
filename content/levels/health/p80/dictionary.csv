@@ -1,0 +1,6 @@
+column,description,unit,unit_ucum,type,term,term_uri
+participant_id,Pseudonymous participant code,none,1,text,EXV:participant_code,https://vocab.example.org/health/participant_code
+age_group,Age in ten-year groups,years,a,text,EXV:age_group,https://vocab.example.org/health/age_group
+systolic_mmhg,Systolic blood pressure,millimetre of mercury,mm[Hg],integer,LOINC:8480-6,
+diastolic_mmhg,Diastolic blood pressure,millimetre of mercury,mm[Hg],integer,LOINC:8462-4,
+visit_date,Day of the visit,ISO 8601 date,1,date,EXV:visit_date,https://vocab.example.org/health/visit_date

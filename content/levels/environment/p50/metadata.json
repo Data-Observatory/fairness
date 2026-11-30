@@ -1,0 +1,23 @@
+{
+  "title": "River water temperature and conductivity, April 2021",
+  "creators": [
+    {
+      "name": "Example, A."
+    }
+  ],
+  "publication_year": 2021,
+  "description": "Daily readings of water temperature and electrical conductivity at two stations of a fictional river.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "river",
+    "water temperature",
+    "conductivity"
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "landing_page": "https://data.example.org/environment/river-water-2021",
+  "note": "Synthetic example for a FAIR workshop"
+}

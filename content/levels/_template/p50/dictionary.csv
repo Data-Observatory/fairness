@@ -1,0 +1,4 @@
+column,description,unit,type
+item_id,Code of the item measured,none,text
+date,Day of the measurement,ISO 8601 date,date
+value,Measured value,unit of the measurement,number

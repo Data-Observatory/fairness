@@ -1,0 +1,3 @@
+station_id,station_name,latitude,longitude,elevation_m
+S1,Upstream station,-33.2310,-70.4520,812
+S2,Downstream station,-33.3050,-70.5110,655

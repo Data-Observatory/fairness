@@ -1,0 +1,9 @@
+# Provenance of the dataset (template: replace with your own steps)
+dataset: Example measurements, 2021
+activities:
+  - id: collection
+    description: Describe how the values were collected.
+    agent: Example Data Group
+  - id: cleaning
+    description: Describe what was changed to make the table readable.
+    software: A spreadsheet program

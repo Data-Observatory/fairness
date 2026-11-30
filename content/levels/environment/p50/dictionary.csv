@@ -1,0 +1,5 @@
+column,description,unit,type
+station_id,Station code (S1 upstream and S2 downstream),none,text
+date,Day of the reading,ISO 8601 date,date
+water_temp_c,Water temperature,degree Celsius,number
+conductivity_us_cm,Electrical conductivity,microsiemens per centimetre,number

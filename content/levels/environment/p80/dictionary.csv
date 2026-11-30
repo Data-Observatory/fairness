@@ -1,0 +1,5 @@
+column,description,unit,unit_ucum,type,term,term_uri
+station_id,Station code (S1 upstream and S2 downstream),none,1,text,EXV:station_identifier,https://vocab.example.org/environment/station_identifier
+date,Day of the reading,ISO 8601 date,1,date,EXV:observation_date,https://vocab.example.org/environment/observation_date
+water_temp_c,Water temperature,degree Celsius,Cel,number,EXV:water_temperature,https://vocab.example.org/environment/water_temperature
+conductivity_us_cm,Electrical conductivity,microsiemens per centimetre,uS/cm,number,EXV:electrical_conductivity,https://vocab.example.org/environment/electrical_conductivity

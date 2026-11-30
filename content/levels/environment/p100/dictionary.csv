@@ -1,0 +1,6 @@
+column,description,unit_ucum,type,term,term_uri,valid_min,valid_max,missing_value
+station_id,Station code (S1 upstream and S2 downstream),1,text,EXV:station_identifier,https://vocab.example.org/environment/station_identifier,,,blank
+date,Day of the reading,1,date,EXV:observation_date,https://vocab.example.org/environment/observation_date,,,blank
+water_temp_c,Water temperature,Cel,number,EXV:water_temperature,https://vocab.example.org/environment/water_temperature,0,35,blank
+conductivity_us_cm,Electrical conductivity,uS/cm,number,EXV:electrical_conductivity,https://vocab.example.org/environment/electrical_conductivity,0,2000,blank
+qc_flag,Quality flag: 0 passed the checks; 1 outside the valid range; 3 no reading,1,integer,EXV:quality_flag,https://vocab.example.org/environment/quality_flag,0,3,blank

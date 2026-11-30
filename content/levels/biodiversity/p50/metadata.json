@@ -1,0 +1,23 @@
+{
+  "title": "Bird counts along a walking transect, April 2021",
+  "creators": [
+    {
+      "name": "Example, C."
+    }
+  ],
+  "publication_year": 2021,
+  "description": "Counts of birds at three points of a fictional walking transect on two days. The records are invented.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "birds",
+    "transect count",
+    "survey"
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "landing_page": "https://data.example.org/biodiversity/bird-counts-2021",
+  "note": "Synthetic example for a FAIR workshop"
+}

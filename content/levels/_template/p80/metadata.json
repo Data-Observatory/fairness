@@ -1,0 +1,43 @@
+{
+  "title": "Example measurements, 2021",
+  "identifier": "10.5072/fairlevels.example.2021",
+  "identifier_type": "DOI",
+  "identifier_note": "FAKE DOI for the workshop, does not resolve",
+  "creators": [
+    {
+      "name": "Example, A.",
+      "orcid": "0000-0000-0000-0001",
+      "orcid_note": "FAKE ORCID-style id for the workshop, does not belong to a person",
+      "affiliation": "Example Data Group"
+    }
+  ],
+  "publisher": "Example Data Group",
+  "publication_year": 2021,
+  "version": "1.0",
+  "description": "A tiny synthetic table of invented measurements.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "example",
+    "template"
+  ],
+  "subjects": [
+    {
+      "label": "Measured value",
+      "term": "EXV:measured_value",
+      "term_uri": "https://vocab.example.org/example/measured_value"
+    }
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "spatial_coverage": "Not applicable (template)",
+  "temporal_coverage": "2021-04-03/2021-04-04",
+  "methods": "Describe, in one or two sentences, how the values were collected (invented for this example).",
+  "landing_page": "https://data.example.org/example/measurements-2021",
+  "contact": "contact@example.org",
+  "funding": "None (synthetic example)",
+  "related_identifiers": [],
+  "note": "Synthetic example for a FAIR workshop"
+}

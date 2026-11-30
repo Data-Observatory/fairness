@@ -1,0 +1,5 @@
+column,description,unit_ucum,type,term,term_uri,valid_min,valid_max,missing_value
+item_id,Code of the item measured,1,text,EXV:item_identifier,https://vocab.example.org/example/item_identifier,,,blank
+date,Day of the measurement,1,date,EXV:observation_date,https://vocab.example.org/example/observation_date,,,blank
+value,Measured value,1,number,EXV:measured_value,https://vocab.example.org/example/measured_value,0,100,blank
+qc_flag,Quality flag: 0 passed the checks; 3 no value,1,integer,EXV:quality_flag,https://vocab.example.org/example/quality_flag,0,3,blank

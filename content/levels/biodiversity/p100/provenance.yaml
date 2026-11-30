@@ -1,0 +1,16 @@
+# Provenance of the dataset (synthetic example for a FAIR workshop)
+dataset: Bird counts along a walking transect, April 2021
+activities:
+  - id: collection
+    description: Birds were counted by eye for ten minutes at each of three points of a walking transect, on two days. No real observation is recorded.
+    agent: Example Data Group
+    date: 2021-04-03/2021-04-10
+  - id: cleaning
+    description: Headers were renamed, dates were converted to ISO 8601 and the code NA was replaced by a blank cell.
+    software: A spreadsheet program
+  - id: standardisation
+    description: Common names were matched to scientific names and the columns were renamed with Darwin Core terms.
+    software: A short script (invented, version 0.1)
+  - id: publication
+    description: The files were deposited at the landing page given in metadata.json.
+    agent: Example Data Group

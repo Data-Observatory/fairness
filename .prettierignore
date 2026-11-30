@@ -18,3 +18,6 @@ bun.lockb
 
 # CDK synth output
 /infra/cdk.out
+
+# Dataset files of the FAIR levels page: shown exactly as written, never reformatted
+/content/levels/*/p*/

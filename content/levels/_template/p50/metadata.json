@@ -1,0 +1,22 @@
+{
+  "title": "Example measurements, 2021",
+  "creators": [
+    {
+      "name": "Example, A."
+    }
+  ],
+  "publication_year": 2021,
+  "description": "A tiny synthetic table of invented measurements.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "example",
+    "template"
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "landing_page": "https://data.example.org/example/measurements-2021",
+  "note": "Synthetic example for a FAIR workshop"
+}

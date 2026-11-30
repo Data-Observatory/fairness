@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Simplified XML description in the style of the metadata used for biodiversity data
+     (for example EML). Synthetic example for a FAIR workshop: this file is not valid EML. -->
+<dataset>
+  <alternateIdentifier>10.5072/fairlevels.biodiversity.2021</alternateIdentifier>
+  <identifierNote>FAKE DOI for the workshop, does not resolve</identifierNote>
+  <title>Bird counts along a walking transect, April 2021</title>
+  <creator>
+    <individualName>Example, C.</individualName>
+    <userId directory="orcid">0000-0000-0000-0002</userId>
+    <userIdNote>FAKE ORCID-style id for the workshop, does not belong to a person</userIdNote>
+    <organizationName>Example Data Group</organizationName>
+  </creator>
+  <pubDate>2021-04-30</pubDate>
+  <language>en</language>
+  <abstract>Bird counts at three points of a fictional walking transect on two days. The records are invented.</abstract>
+  <keywordSet>
+    <keyword>birds</keyword>
+    <keyword>transect count</keyword>
+  </keywordSet>
+  <intellectualRights>CC-BY-4.0</intellectualRights>
+  <coverage>
+    <temporalCoverage>2021-04-03/2021-04-10</temporalCoverage>
+    <geographicDescription>Three counting points on a fictional transect</geographicDescription>
+  </coverage>
+  <methods>
+    <samplingDescription>Ten-minute counts by eye at each of three points on each day.</samplingDescription>
+  </methods>
+  <dataTable>
+    <fileName>bird_counts_transect_2021-04.csv</fileName>
+    <fileName>events.csv</fileName>
+  </dataTable>
+</dataset>

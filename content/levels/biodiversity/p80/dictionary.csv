@@ -1,0 +1,8 @@
+column,description,unit,unit_ucum,type,term,term_uri
+eventDate,Day of the count,ISO 8601 date,1,date,dwc:eventDate,
+scientificName,Scientific name of the species,none,1,text,dwc:scientificName,
+vernacularName,Common name as noted in the field,none,1,text,dwc:vernacularName,
+individualCount,Number of individuals counted,individuals,1,integer,dwc:individualCount,
+decimalLatitude,Latitude of the counting point,decimal degrees,deg,number,dwc:decimalLatitude,
+decimalLongitude,Longitude of the counting point,decimal degrees,deg,number,dwc:decimalLongitude,
+basisOfRecord,How the record was made (value from the Darwin Core list),none,1,text,dwc:basisOfRecord,

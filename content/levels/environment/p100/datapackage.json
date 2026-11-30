@@ -1,0 +1,88 @@
+{
+  "name": "river-water-2021",
+  "resources": [
+    {
+      "name": "readings",
+      "path": "river_water_temperature_2021-04.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "station_id",
+            "type": "string"
+          },
+          {
+            "name": "date",
+            "type": "date"
+          },
+          {
+            "name": "water_temp_c",
+            "type": "number",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 35
+            }
+          },
+          {
+            "name": "conductivity_us_cm",
+            "type": "number",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 2000
+            }
+          },
+          {
+            "name": "qc_flag",
+            "type": "integer",
+            "constraints": {
+              "enum": [
+                0,
+                1,
+                3
+              ]
+            }
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "station_id",
+            "reference": {
+              "resource": "stations",
+              "fields": "station_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "stations",
+      "path": "stations.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "station_id",
+            "type": "string"
+          },
+          {
+            "name": "station_name",
+            "type": "string"
+          },
+          {
+            "name": "latitude",
+            "type": "number"
+          },
+          {
+            "name": "longitude",
+            "type": "number"
+          },
+          {
+            "name": "elevation_m",
+            "type": "number"
+          }
+        ],
+        "primaryKey": "station_id"
+      }
+    }
+  ]
+}

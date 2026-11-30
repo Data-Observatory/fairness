@@ -1,0 +1,10 @@
+column,description,unit_ucum,type,term,term_uri,valid_min,valid_max,missing_value
+occurrenceID,"Identifier of the record, unique in this dataset",1,text,dwc:occurrenceID,,,,blank
+eventID,Identifier of the counting event (see events.csv),1,text,dwc:eventID,,,,blank
+eventDate,Day of the count,1,date,dwc:eventDate,,,,blank
+scientificName,Scientific name of the species,1,text,dwc:scientificName,,,,blank
+vernacularName,Common name as noted in the field,1,text,dwc:vernacularName,,,,blank
+individualCount,Number of individuals counted,1,integer,dwc:individualCount,,0,10000,blank
+decimalLatitude,Latitude of the counting point,deg,number,dwc:decimalLatitude,,-90,90,blank
+decimalLongitude,Longitude of the counting point,deg,number,dwc:decimalLongitude,,-180,180,blank
+basisOfRecord,How the record was made (value from the Darwin Core list),1,text,dwc:basisOfRecord,,,,blank

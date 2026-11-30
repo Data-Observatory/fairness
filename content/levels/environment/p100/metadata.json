@@ -1,0 +1,132 @@
+{
+  "title": "River water temperature and conductivity, April 2021",
+  "identifier": "10.5072/fairlevels.environment.2021",
+  "identifier_type": "DOI",
+  "identifier_note": "FAKE DOI for the workshop, does not resolve",
+  "creators": [
+    {
+      "name": "Example, A.",
+      "orcid": "0000-0000-0000-0001",
+      "orcid_note": "FAKE ORCID-style id for the workshop, does not belong to a person",
+      "affiliation": "Example Data Group"
+    }
+  ],
+  "publisher": "Example Data Group",
+  "publication_year": 2021,
+  "version": "1.0.0",
+  "description": "Daily readings of water temperature and electrical conductivity at two stations of a fictional river.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "river",
+    "water temperature",
+    "conductivity"
+  ],
+  "subjects": [
+    {
+      "label": "Water temperature",
+      "term": "EXV:water_temperature",
+      "term_uri": "https://vocab.example.org/environment/water_temperature"
+    },
+    {
+      "label": "Electrical conductivity",
+      "term": "EXV:electrical_conductivity",
+      "term_uri": "https://vocab.example.org/environment/electrical_conductivity"
+    }
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "spatial_coverage": "Two stations on a fictional river (see stations.csv)",
+  "temporal_coverage": "2021-04-03/2021-04-05",
+  "methods": "A handheld probe was read once a day around noon at each station (invented for this example).",
+  "landing_page": "https://data.example.org/environment/river-water-2021",
+  "contact": "monitoring@example.org",
+  "funding": "None (synthetic example)",
+  "related_identifiers": [],
+  "note": "Synthetic example for a FAIR workshop",
+  "version_history": [
+    {
+      "version": "1.0.0",
+      "date": "2021-04-30",
+      "change": "First release"
+    }
+  ],
+  "files": [
+    {
+      "path": "river_water_temperature_2021-04.csv",
+      "role": "data",
+      "media_type": "text/csv",
+      "bytes": 202,
+      "sha256": "a2203e99b131e6c64bd96d5bcb578ed559c720c3052fb438ff5f038bfca1faae"
+    },
+    {
+      "path": "stations.csv",
+      "role": "data",
+      "media_type": "text/csv",
+      "bytes": 141,
+      "sha256": "fc596d62d37c9f79d7c572678174a92e952d0aaa3713c57233eea63ec1f7aec5"
+    },
+    {
+      "path": "README.md",
+      "role": "readme",
+      "media_type": "text/markdown",
+      "bytes": 1773,
+      "sha256": "66f2f8c0325fc234a897c892931e7e77e584dadce76e200d1655a47b4dc183fd"
+    },
+    {
+      "path": "datapackage.json",
+      "role": "metadata",
+      "media_type": "application/json",
+      "bytes": 1841,
+      "sha256": "eb018659508ee2a7e3b0ed8a9889aa273b1d36616f2f2b5801836c36f6888978"
+    },
+    {
+      "path": "provenance.yaml",
+      "role": "metadata",
+      "media_type": "application/yaml",
+      "bytes": 888,
+      "sha256": "36dceb870b2ed335408f47964d96cabc1a0a9d407325af4ed7d0d7d6228fa77c"
+    },
+    {
+      "path": "dictionary.csv",
+      "role": "dictionary",
+      "media_type": "text/csv",
+      "bytes": 809,
+      "sha256": "c1ab01de3c38826ab5b4b1490bf375caf286e056acd272df1b906f4da029e0d1"
+    },
+    {
+      "path": "LICENSE.txt",
+      "role": "license",
+      "media_type": "text/plain",
+      "bytes": 450,
+      "sha256": "33a2fc7b507634b39efe7b0aeaa87b75d8eebe6eef68c119b83454d95a89d90d"
+    }
+  ],
+  "files_note": "metadata.json is not listed because a file cannot hold its own checksum",
+  "provenance": "provenance.yaml",
+  "conformance": [
+    {
+      "standard": "Table schema description",
+      "file": "datapackage.json"
+    },
+    {
+      "standard": "ISO 8601 dates",
+      "scope": "date"
+    },
+    {
+      "standard": "UCUM unit codes",
+      "scope": "dictionary.csv"
+    }
+  ],
+  "access": {
+    "protocol": "HTTPS",
+    "endpoint": "https://data.example.org/api/environment/river-water-2021",
+    "authentication": "none",
+    "metadata_formats": [
+      "application/json"
+    ]
+  },
+  "rights_statement": "Open under CC-BY-4.0. Synthetic data: no rights of third parties are involved."
+}

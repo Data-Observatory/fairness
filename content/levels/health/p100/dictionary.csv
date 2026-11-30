@@ -1,0 +1,8 @@
+column,description,unit_ucum,type,term,term_uri,valid_min,valid_max,missing_value
+participant_id,Pseudonymous participant code,1,text,EXV:participant_code,https://vocab.example.org/health/participant_code,,,blank
+age_group,Age in ten-year groups,a,text,EXV:age_group,https://vocab.example.org/health/age_group,,,blank
+systolic_mmhg,Systolic blood pressure,mm[Hg],integer,LOINC:8480-6,,60,260,blank
+diastolic_mmhg,Diastolic blood pressure,mm[Hg],integer,LOINC:8462-4,,30,160,blank
+visit_date,Day of the visit,1,date,EXV:visit_date,https://vocab.example.org/health/visit_date,,,blank
+clinic_id,Clinic code (see clinics.csv),1,text,EXV:clinic_identifier,https://vocab.example.org/health/clinic_identifier,,,blank
+qc_flag,Quality flag: 0 passed the checks; 1 outside the valid range; 3 no reading,1,integer,EXV:quality_flag,https://vocab.example.org/health/quality_flag,0,3,blank

@@ -1,0 +1,326 @@
+id: biodiversity
+name:
+  en: 'Biodiversity: bird counts'
+  es: 'Biodiversidad: conteo de aves'
+description:
+  en: Bird counts at three points of a fictional walking transect on two days (synthetic data).
+  es: Conteos de aves en tres puntos de un transecto a pie ficticio en dos días (datos sintéticos).
+based_on:
+  text:
+    en: Modelled on the kind of records made in citizen science bird counts and field surveys. No real observation, place or observer is used.
+    es: Basado en el tipo de registros que se hacen en conteos de aves de ciencia ciudadana y en estudios de campo. No se usa ninguna observación, lugar ni persona observadora reales.
+stages:
+  p00:
+    files:
+      - path: birds_sheet1.csv
+        kind: data
+        caption:
+          en: 'Table as first shared: cryptic headers, no units, no description'
+          es: 'Tabla tal como se compartió al inicio: encabezados crípticos, sin unidades ni descripción'
+  p10:
+    files:
+      - path: bird_counts_transect_2021-04.csv
+        kind: data
+        caption:
+          en: The same table with a descriptive file name
+          es: La misma tabla con un nombre de archivo descriptivo
+        replaces: birds_sheet1.csv
+      - path: README.txt
+        kind: readme
+        caption:
+          en: 'A short text note: title, author, date and contact'
+          es: 'Una nota breve en texto: título, autoría, fecha y contacto'
+    changes:
+      - text:
+          en: Give the file a descriptive name
+          es: Dar al archivo un nombre descriptivo
+        effort: low
+        work:
+          en: 'A few minutes: say what, where and when in the file name, instead of "sheet1".'
+          es: 'Unos minutos: indique qué, dónde y cuándo en el nombre del archivo, en lugar de "sheet1".'
+        tools:
+          - rdmkit
+        files:
+          - bird_counts_transect_2021-04.csv
+      - text:
+          en: Add a short text note with the title, author, date and contact
+          es: Agregar una nota breve en texto con el título, la autoría, la fecha y el contacto
+        effort: low
+        work:
+          en: About fifteen minutes. A plain text file is enough.
+          es: Unos quince minutos. Basta con un archivo de texto.
+        tools:
+          - fair-cookbook
+        files:
+          - README.txt
+  p30:
+    files:
+      - path: bird_counts_transect_2021-04.csv
+        kind: data
+        caption:
+          en: Table with readable headers, ISO dates and blank missing values
+          es: Tabla con encabezados legibles, fechas ISO y valores faltantes en blanco
+      - path: README.md
+        kind: readme
+        caption:
+          en: README with description, columns, units and method
+          es: README con descripción, columnas, unidades y método
+        replaces: README.txt
+    changes:
+      - text:
+          en: Write a README that describes the files, the columns with their units and how the data were collected
+          es: Redactar un README que describa los archivos, las columnas con sus unidades y cómo se recogieron los datos
+        effort: low
+        work:
+          en: One to two hours, mostly writing down what the team already knows.
+          es: Una o dos horas, sobre todo anotar lo que el equipo ya sabe.
+        tools:
+          - rdmkit
+        files:
+          - README.md
+      - text:
+          en: 'Make the table readable: clear column names, ISO 8601 dates and blank cells for missing counts'
+          es: 'Ordenar la tabla: nombres de columna claros, fechas ISO 8601 y celdas en blanco para los conteos faltantes'
+        effort: low
+        work:
+          en: About an hour in a spreadsheet program or with a short script.
+          es: Alrededor de una hora en una hoja de cálculo o con un script breve.
+        tools:
+          - fair-cookbook
+        files:
+          - bird_counts_transect_2021-04.csv
+  p50:
+    files:
+      - path: bird_counts_transect_2021-04.csv
+        kind: data
+        caption:
+          en: Table (unchanged from the previous stage)
+          es: Tabla (sin cambios respecto de la etapa anterior)
+      - path: README.md
+        kind: readme
+        caption:
+          en: README with licence, files and where to find the data
+          es: README con licencia, archivos y dónde encontrar los datos
+      - path: metadata.json
+        kind: metadata
+        caption:
+          en: 'Structured metadata in JSON: title, creators, year, licence, keywords'
+          es: 'Metadatos estructurados en JSON: título, autoría, año, licencia y palabras clave'
+      - path: dictionary.csv
+        kind: dictionary
+        caption:
+          en: 'Data dictionary: what each column means, its unit and type'
+          es: 'Diccionario de datos: qué significa cada columna, su unidad y su tipo'
+      - path: LICENSE.txt
+        kind: license
+        caption:
+          en: Licence statement
+          es: Declaración de licencia
+    changes:
+      - text:
+          en: 'Add structured metadata in JSON: title, creators, year, description, licence and keywords'
+          es: 'Agregar metadatos estructurados en JSON: título, autoría, año, descripción, licencia y palabras clave'
+        effort: medium
+        work:
+          en: 'Half a day: choose a metadata schema (for example one registered in FAIRsharing) and fill it in.'
+          es: 'Medio día: elegir un esquema de metadatos (por ejemplo, uno registrado en FAIRsharing) y completarlo.'
+        tools:
+          - fairsharing
+        files:
+          - metadata.json
+      - text:
+          en: Add a data dictionary with the meaning, unit and type of every column
+          es: Agregar un diccionario de datos con el significado, la unidad y el tipo de cada columna
+        effort: low
+        work:
+          en: One to two hours.
+          es: Una o dos horas.
+        tools:
+          - fair-cookbook
+        files:
+          - dictionary.csv
+      - text:
+          en: State the licence in a LICENSE file and in the metadata
+          es: Indicar la licencia en un archivo LICENSE y en los metadatos
+        effort: low
+        work:
+          en: About thirty minutes once the licence has been chosen.
+          es: Alrededor de treinta minutos una vez elegida la licencia.
+        tools:
+          - rdmkit
+        files:
+          - LICENSE.txt
+          - metadata.json
+      - text:
+          en: Keep the files at a stable address that does not change, such as an institutional repository or data server
+          es: Mantener los archivos en una dirección estable que no cambie, como un repositorio institucional o un servidor de datos
+        effort: medium
+        work:
+          en: 'Depends on the institution: from an hour to several days when no repository is available.'
+          es: 'Depende de la institución: de una hora a varios días si no hay un repositorio disponible.'
+        tools:
+          - rdmkit
+        files:
+          - README.md
+  p80:
+    files:
+      - path: bird_counts_transect_2021-04.csv
+        kind: data
+        caption:
+          en: Table with column names taken from a standard vocabulary
+          es: Tabla con nombres de columna tomados de un vocabulario estándar
+      - path: README.md
+        kind: readme
+        caption:
+          en: README with a citation, a fake DOI and the vocabularies used
+          es: README con una cita, un DOI ficticio y los vocabularios usados
+      - path: metadata.json
+        kind: metadata
+        caption:
+          en: 'Richer metadata: fake DOI, fake creator identifiers, coverage, methods, vocabulary terms'
+          es: 'Metadatos más ricos: DOI ficticio, identificadores ficticios de autoría, cobertura, métodos y términos de vocabulario'
+      - path: dictionary.csv
+        kind: dictionary
+        caption:
+          en: Data dictionary with units and vocabulary terms for every column
+          es: Diccionario de datos con unidades y términos de vocabulario para cada columna
+      - path: LICENSE.txt
+        kind: license
+        caption:
+          en: Licence statement (unchanged)
+          es: Declaración de licencia (sin cambios)
+    changes:
+      - text:
+          en: Deposit the files in a repository that assigns a persistent identifier (a DOI) and cite it in the README and the metadata
+          es: Depositar los archivos en un repositorio que asigne un identificador persistente (un DOI) y citarlo en el README y en los metadatos
+        effort: medium
+        work:
+          en: Half a day to prepare the record. The identifier is assigned when the record is published.
+          es: Medio día para preparar el registro. El identificador se asigna al publicar el registro.
+        tools:
+          - f-uji
+          - fair-enough
+        files:
+          - metadata.json
+          - README.md
+      - text:
+          en: Identify the authors with persistent identifiers (ORCID)
+          es: Identificar a las personas autoras con identificadores persistentes (ORCID)
+        effort: low
+        work:
+          en: Fifteen minutes per person, if they already have one.
+          es: Quince minutos por persona, si ya tiene uno.
+        files:
+          - metadata.json
+      - text:
+          en: Use Darwin Core terms as column names, scientific names for species and a value from the Darwin Core list for the basis of record
+          es: Usar términos de Darwin Core como nombres de columna, nombres científicos para las especies y un valor de la lista de Darwin Core para la base del registro
+        effort: high
+        work:
+          en: 'Several days: match every common name to a scientific name, check the matches and keep the mapping up to date.'
+          es: 'Varios días: asociar cada nombre común con un nombre científico, verificar las asociaciones y mantener la correspondencia al día.'
+        tools:
+          - fairsharing
+          - foops
+        files:
+          - bird_counts_transect_2021-04.csv
+          - dictionary.csv
+      - text:
+          en: Add coverage, sampling methods, version and related information to the metadata
+          es: Agregar cobertura, métodos de muestreo, versión e información relacionada a los metadatos
+        effort: medium
+        work:
+          en: About half a day.
+          es: Alrededor de medio día.
+        files:
+          - metadata.json
+  p100:
+    files:
+      - path: bird_counts_transect_2021-04.csv
+        kind: data
+        caption:
+          en: Table with a quality flag column and links to the linked tables
+          es: Tabla con una columna de indicador de calidad y vínculos a las tablas relacionadas
+      - path: events.csv
+        kind: data
+        caption:
+          en: Linked table of counting events with date, protocol and effort
+          es: Tabla vinculada de eventos de conteo con fecha, protocolo y esfuerzo
+      - path: README.md
+        kind: readme
+        caption:
+          en: README with versioning, provenance, access and standards
+          es: README con versiones, procedencia, acceso y estándares
+      - path: metadata.json
+        kind: metadata
+        caption:
+          en: 'Comprehensive metadata: identifiers, files with checksums, provenance, access, conformance'
+          es: 'Metadatos completos: identificadores, archivos con sumas de verificación, procedencia, acceso y conformidad'
+      - path: metadata.xml
+        kind: metadata
+        caption:
+          en: The description repeated in a simplified XML form used for biodiversity data
+          es: La descripción repetida en una forma XML simplificada, del tipo usado para datos de biodiversidad
+      - path: provenance.yaml
+        kind: metadata
+        caption:
+          en: 'Provenance: collection, cleaning and standardisation'
+          es: 'Procedencia: recolección, limpieza y estandarización'
+      - path: dictionary.csv
+        kind: dictionary
+        caption:
+          en: Data dictionary with valid ranges, vocabulary terms and flag meanings
+          es: Diccionario de datos con rangos válidos, términos de vocabulario y significado de los indicadores
+      - path: LICENSE.txt
+        kind: license
+        caption:
+          en: Licence statement (unchanged)
+          es: Declaración de licencia (sin cambios)
+    changes:
+      - text:
+          en: Describe the files with a formal schema and in a community XML metadata form, and list every file with its type, size and checksum
+          es: Describir los archivos con un esquema formal y en una forma XML de metadatos de la comunidad, y listar cada archivo con su tipo, tamaño y suma de verificación
+        effort: high
+        work:
+          en: 'Several days: choose the standards, write the descriptions and automate the checks.'
+          es: 'Varios días: elegir los estándares, escribir las descripciones y automatizar las verificaciones.'
+        tools:
+          - fairsharing
+          - fair-evaluator
+        files:
+          - metadata.json
+          - metadata.xml
+      - text:
+          en: 'Record the provenance: collection, cleaning and standardisation steps'
+          es: 'Registrar la procedencia: pasos de recolección, limpieza y estandarización'
+        effort: high
+        work:
+          en: Several days, and a habit during the work, not only at the end.
+          es: Varios días, y un hábito durante el trabajo, no solo al final.
+        tools:
+          - fair-cookbook
+        files:
+          - provenance.yaml
+      - text:
+          en: Give every record an identifier and move the counting events to a separate table linked by an event identifier
+          es: Asignar un identificador a cada registro y mover los eventos de conteo a una tabla aparte vinculada por un identificador de evento
+        effort: medium
+        work:
+          en: One to two days.
+          es: Uno o dos días.
+        files:
+          - bird_counts_transect_2021-04.csv
+          - events.csv
+      - text:
+          en: Offer access through a documented open protocol and describe the versions
+          es: Ofrecer acceso mediante un protocolo abierto y documentado, y describir las versiones
+        effort: high
+        work:
+          en: Several days, plus infrastructure that someone has to maintain.
+          es: Varios días, más una infraestructura que alguien debe mantener.
+        tools:
+          - f-uji
+          - fair-champion
+        files:
+          - README.md
+          - metadata.json

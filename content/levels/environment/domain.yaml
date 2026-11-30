@@ -1,0 +1,325 @@
+id: environment
+name:
+  en: 'Environment: river water'
+  es: 'Ambiente: agua de un río'
+description:
+  en: Daily water temperature and conductivity at two stations of a fictional river (synthetic data).
+  es: Temperatura del agua y conductividad diarias en dos estaciones de un río ficticio (datos sintéticos).
+based_on:
+  text:
+    en: Modelled on the kind of readings collected by river monitoring programmes. No real river, station or value is used.
+    es: Basado en el tipo de lecturas que recogen los programas de monitoreo de ríos. No se usa ningún río, estación ni valor reales.
+stages:
+  p00:
+    files:
+      - path: data_final_v2.csv
+        kind: data
+        caption:
+          en: 'Table as first shared: cryptic headers, no units, no description'
+          es: 'Tabla tal como se compartió al inicio: encabezados crípticos, sin unidades ni descripción'
+  p10:
+    files:
+      - path: river_water_temperature_2021-04.csv
+        kind: data
+        caption:
+          en: The same table with a descriptive file name
+          es: La misma tabla con un nombre de archivo descriptivo
+        replaces: data_final_v2.csv
+      - path: README.txt
+        kind: readme
+        caption:
+          en: 'A short text note: title, author, date and contact'
+          es: 'Una nota breve en texto: título, autoría, fecha y contacto'
+    changes:
+      - text:
+          en: Give the file a descriptive name
+          es: Dar al archivo un nombre descriptivo
+        effort: low
+        work:
+          en: 'A few minutes: say what, where and when in the file name, instead of "final_v2".'
+          es: 'Unos minutos: indique qué, dónde y cuándo en el nombre del archivo, en lugar de "final_v2".'
+        tools:
+          - rdmkit
+        files:
+          - river_water_temperature_2021-04.csv
+      - text:
+          en: Add a short text note with the title, author, date and contact
+          es: Agregar una nota breve en texto con el título, la autoría, la fecha y el contacto
+        effort: low
+        work:
+          en: About fifteen minutes. A plain text file is enough.
+          es: Unos quince minutos. Basta con un archivo de texto.
+        tools:
+          - fair-cookbook
+        files:
+          - README.txt
+  p30:
+    files:
+      - path: river_water_temperature_2021-04.csv
+        kind: data
+        caption:
+          en: Table with readable headers, ISO dates and blank missing values
+          es: Tabla con encabezados legibles, fechas ISO y valores faltantes en blanco
+      - path: README.md
+        kind: readme
+        caption:
+          en: README with description, columns, units and method
+          es: README con descripción, columnas, unidades y método
+        replaces: README.txt
+    changes:
+      - text:
+          en: Write a README that describes the files, the columns with their units and how the data were collected
+          es: Redactar un README que describa los archivos, las columnas con sus unidades y cómo se recogieron los datos
+        effort: low
+        work:
+          en: One to two hours, mostly writing down what the team already knows.
+          es: Una o dos horas, sobre todo anotar lo que el equipo ya sabe.
+        tools:
+          - rdmkit
+        files:
+          - README.md
+      - text:
+          en: 'Make the table readable: clear column names, ISO 8601 dates and blank cells for missing values'
+          es: 'Ordenar la tabla: nombres de columna claros, fechas ISO 8601 y celdas en blanco para los valores faltantes'
+        effort: low
+        work:
+          en: About an hour in a spreadsheet program or with a short script.
+          es: Alrededor de una hora en una hoja de cálculo o con un script breve.
+        tools:
+          - fair-cookbook
+        files:
+          - river_water_temperature_2021-04.csv
+  p50:
+    files:
+      - path: river_water_temperature_2021-04.csv
+        kind: data
+        caption:
+          en: Table (unchanged from the previous stage)
+          es: Tabla (sin cambios respecto de la etapa anterior)
+      - path: README.md
+        kind: readme
+        caption:
+          en: README with licence, files and where to find the data
+          es: README con licencia, archivos y dónde encontrar los datos
+      - path: metadata.json
+        kind: metadata
+        caption:
+          en: 'Structured metadata in JSON: title, creators, year, licence, keywords'
+          es: 'Metadatos estructurados en JSON: título, autoría, año, licencia y palabras clave'
+      - path: dictionary.csv
+        kind: dictionary
+        caption:
+          en: 'Data dictionary: what each column means, its unit and type'
+          es: 'Diccionario de datos: qué significa cada columna, su unidad y su tipo'
+      - path: LICENSE.txt
+        kind: license
+        caption:
+          en: Licence statement
+          es: Declaración de licencia
+    changes:
+      - text:
+          en: 'Add structured metadata in JSON: title, creators, year, description, licence and keywords'
+          es: 'Agregar metadatos estructurados en JSON: título, autoría, año, descripción, licencia y palabras clave'
+        effort: medium
+        work:
+          en: 'Half a day: choose a metadata schema (for example one registered in FAIRsharing) and fill it in.'
+          es: 'Medio día: elegir un esquema de metadatos (por ejemplo, uno registrado en FAIRsharing) y completarlo.'
+        tools:
+          - fairsharing
+        files:
+          - metadata.json
+      - text:
+          en: Add a data dictionary with the meaning, unit and type of every column
+          es: Agregar un diccionario de datos con el significado, la unidad y el tipo de cada columna
+        effort: low
+        work:
+          en: One to two hours.
+          es: Una o dos horas.
+        tools:
+          - fair-cookbook
+        files:
+          - dictionary.csv
+      - text:
+          en: State the licence in a LICENSE file and in the metadata
+          es: Indicar la licencia en un archivo LICENSE y en los metadatos
+        effort: low
+        work:
+          en: About thirty minutes once the licence has been chosen.
+          es: Alrededor de treinta minutos una vez elegida la licencia.
+        tools:
+          - rdmkit
+        files:
+          - LICENSE.txt
+          - metadata.json
+      - text:
+          en: Keep the files at a stable address that does not change, such as an institutional repository or data server
+          es: Mantener los archivos en una dirección estable que no cambie, como un repositorio institucional o un servidor de datos
+        effort: medium
+        work:
+          en: 'Depends on the institution: from an hour to several days when no repository is available.'
+          es: 'Depende de la institución: de una hora a varios días si no hay un repositorio disponible.'
+        tools:
+          - rdmkit
+        files:
+          - README.md
+  p80:
+    files:
+      - path: river_water_temperature_2021-04.csv
+        kind: data
+        caption:
+          en: Table (unchanged from the previous stage)
+          es: Tabla (sin cambios respecto de la etapa anterior)
+      - path: README.md
+        kind: readme
+        caption:
+          en: README with a citation, a fake DOI and the vocabularies used
+          es: README con una cita, un DOI ficticio y los vocabularios usados
+      - path: metadata.json
+        kind: metadata
+        caption:
+          en: 'Richer metadata: fake DOI, fake creator identifiers, coverage, methods, vocabulary terms'
+          es: 'Metadatos más ricos: DOI ficticio, identificadores ficticios de autoría, cobertura, métodos y términos de vocabulario'
+      - path: dictionary.csv
+        kind: dictionary
+        caption:
+          en: Data dictionary with units and vocabulary terms for every column
+          es: Diccionario de datos con unidades y términos de vocabulario para cada columna
+      - path: LICENSE.txt
+        kind: license
+        caption:
+          en: Licence statement (unchanged)
+          es: Declaración de licencia (sin cambios)
+    changes:
+      - text:
+          en: Deposit the files in a repository that assigns a persistent identifier (a DOI) and cite it in the README and the metadata
+          es: Depositar los archivos en un repositorio que asigne un identificador persistente (un DOI) y citarlo en el README y en los metadatos
+        effort: medium
+        work:
+          en: Half a day to prepare the record. The identifier is assigned when the record is published.
+          es: Medio día para preparar el registro. El identificador se asigna al publicar el registro.
+        tools:
+          - f-uji
+          - fair-enough
+        files:
+          - metadata.json
+          - README.md
+      - text:
+          en: Identify the authors with persistent identifiers (ORCID)
+          es: Identificar a las personas autoras con identificadores persistentes (ORCID)
+        effort: low
+        work:
+          en: Fifteen minutes per person, if they already have one.
+          es: Quince minutos por persona, si ya tiene uno.
+        files:
+          - metadata.json
+      - text:
+          en: Link every column to a term of a controlled vocabulary and every unit to a standard unit code
+          es: Vincular cada columna con un término de un vocabulario controlado y cada unidad con un código de unidad estándar
+        effort: high
+        work:
+          en: 'Several days: find or agree on suitable terms, check them and keep the mapping up to date.'
+          es: 'Varios días: encontrar o acordar términos adecuados, verificarlos y mantener la correspondencia al día.'
+        tools:
+          - fairsharing
+          - foops
+        files:
+          - dictionary.csv
+      - text:
+          en: Add coverage, methods, version and related information to the metadata
+          es: Agregar cobertura, métodos, versión e información relacionada a los metadatos
+        effort: medium
+        work:
+          en: About half a day.
+          es: Alrededor de medio día.
+        files:
+          - metadata.json
+  p100:
+    files:
+      - path: river_water_temperature_2021-04.csv
+        kind: data
+        caption:
+          en: Table with a quality flag column and links to the linked tables
+          es: Tabla con una columna de indicador de calidad y vínculos a las tablas relacionadas
+      - path: stations.csv
+        kind: data
+        caption:
+          en: Linked table of stations with coordinates and elevation
+          es: Tabla vinculada de estaciones con coordenadas y elevación
+      - path: README.md
+        kind: readme
+        caption:
+          en: README with versioning, provenance, access and standards
+          es: README con versiones, procedencia, acceso y estándares
+      - path: metadata.json
+        kind: metadata
+        caption:
+          en: 'Comprehensive metadata: identifiers, files with checksums, provenance, access, conformance'
+          es: 'Metadatos completos: identificadores, archivos con sumas de verificación, procedencia, acceso y conformidad'
+      - path: datapackage.json
+        kind: metadata
+        caption:
+          en: 'Table schema: field types, constraints and the link between the tables'
+          es: 'Esquema de las tablas: tipos de campo, restricciones y el vínculo entre las tablas'
+      - path: provenance.yaml
+        kind: metadata
+        caption:
+          en: 'Provenance: instruments, processing steps and quality control'
+          es: 'Procedencia: instrumentos, pasos de procesamiento y control de calidad'
+      - path: dictionary.csv
+        kind: dictionary
+        caption:
+          en: Data dictionary with valid ranges, vocabulary terms and flag meanings
+          es: Diccionario de datos con rangos válidos, términos de vocabulario y significado de los indicadores
+      - path: LICENSE.txt
+        kind: license
+        caption:
+          en: Licence statement (unchanged)
+          es: Declaración de licencia (sin cambios)
+    changes:
+      - text:
+          en: Describe the files and tables with a formal schema, and list every file with its type, size and checksum
+          es: Describir los archivos y las tablas con un esquema formal, y listar cada archivo con su tipo, tamaño y suma de verificación
+        effort: high
+        work:
+          en: 'Several days: choose the standards, write the schema and automate the checks.'
+          es: 'Varios días: elegir los estándares, escribir el esquema y automatizar las verificaciones.'
+        tools:
+          - fairsharing
+          - fair-evaluator
+        files:
+          - metadata.json
+          - datapackage.json
+      - text:
+          en: 'Record the provenance: instruments, processing steps and quality control'
+          es: 'Registrar la procedencia: instrumentos, pasos de procesamiento y control de calidad'
+        effort: high
+        work:
+          en: Several days, and a habit during the work, not only at the end.
+          es: Varios días, y un hábito durante el trabajo, no solo al final.
+        tools:
+          - fair-cookbook
+        files:
+          - provenance.yaml
+      - text:
+          en: Add a quality flag column and link the table to a table of stations with coordinates
+          es: Agregar una columna de indicador de calidad y vincular la tabla con una tabla de estaciones con coordenadas
+        effort: medium
+        work:
+          en: One to two days.
+          es: Uno o dos días.
+        files:
+          - river_water_temperature_2021-04.csv
+          - stations.csv
+      - text:
+          en: Offer access through a documented open protocol and describe the versions
+          es: Ofrecer acceso mediante un protocolo abierto y documentado, y describir las versiones
+        effort: high
+        work:
+          en: Several days, plus infrastructure that someone has to maintain.
+          es: Varios días, más una infraestructura que alguien debe mantener.
+        tools:
+          - f-uji
+          - fair-champion
+        files:
+          - README.md
+          - metadata.json

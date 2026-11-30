@@ -1,0 +1,53 @@
+{
+  "title": "Blood pressure readings at two community clinics, April 2021",
+  "identifier": "10.5072/fairlevels.health.2021",
+  "identifier_type": "DOI",
+  "identifier_note": "FAKE DOI for the workshop, does not resolve",
+  "creators": [
+    {
+      "name": "Example, B.",
+      "orcid": "0000-0000-0000-0001",
+      "orcid_note": "FAKE ORCID-style id for the workshop, does not belong to a person",
+      "affiliation": "Example Data Group"
+    }
+  ],
+  "publisher": "Example Data Group",
+  "publication_year": 2021,
+  "version": "1.0",
+  "description": "One blood pressure reading per visit at two fictional community clinics. The participants are invented.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "blood pressure",
+    "community clinic",
+    "survey"
+  ],
+  "subjects": [
+    {
+      "label": "Systolic blood pressure",
+      "term": "LOINC:8480-6"
+    },
+    {
+      "label": "Diastolic blood pressure",
+      "term": "LOINC:8462-4"
+    }
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "spatial_coverage": "Two fictional community clinics (see clinics.csv)",
+  "temporal_coverage": "2021-04-03/2021-04-05",
+  "methods": "One reading per visit with an automatic cuff, seated, after five minutes of rest (invented for this example).",
+  "landing_page": "https://data.example.org/health/clinic-blood-pressure-2021",
+  "contact": "clinic-data@example.org",
+  "funding": "None (synthetic example)",
+  "related_identifiers": [],
+  "note": "Synthetic example for a FAIR workshop",
+  "privacy": {
+    "participants": "Invented, no real person",
+    "de_identification": "Names replaced by codes; exact ages replaced by ten-year groups",
+    "consent": "Not applicable (synthetic data)"
+  },
+  "access_conditions": "Open, because the data are synthetic. Real clinical data would need ethics approval and a data access agreement."
+}

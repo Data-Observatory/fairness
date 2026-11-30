@@ -1,0 +1,6 @@
+column,description,unit,type
+participant_id,Pseudonymous participant code,none,text
+age_group,Age in ten-year groups,years,text
+systolic_mmhg,Systolic blood pressure,millimetre of mercury,integer
+diastolic_mmhg,Diastolic blood pressure,millimetre of mercury,integer
+visit_date,Day of the visit,ISO 8601 date,date

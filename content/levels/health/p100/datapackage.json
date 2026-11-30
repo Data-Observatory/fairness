@@ -1,0 +1,88 @@
+{
+  "name": "clinic-blood-pressure-2021",
+  "resources": [
+    {
+      "name": "readings",
+      "path": "clinic_blood_pressure_2021-04.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "participant_id",
+            "type": "string"
+          },
+          {
+            "name": "age_group",
+            "type": "string"
+          },
+          {
+            "name": "systolic_mmhg",
+            "type": "integer",
+            "constraints": {
+              "minimum": 60,
+              "maximum": 260
+            }
+          },
+          {
+            "name": "diastolic_mmhg",
+            "type": "integer",
+            "constraints": {
+              "minimum": 30,
+              "maximum": 160
+            }
+          },
+          {
+            "name": "visit_date",
+            "type": "date"
+          },
+          {
+            "name": "clinic_id",
+            "type": "string"
+          },
+          {
+            "name": "qc_flag",
+            "type": "integer",
+            "constraints": {
+              "enum": [
+                0,
+                1,
+                3
+              ]
+            }
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "clinic_id",
+            "reference": {
+              "resource": "clinics",
+              "fields": "clinic_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "clinics",
+      "path": "clinics.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "clinic_id",
+            "type": "string"
+          },
+          {
+            "name": "clinic_name",
+            "type": "string"
+          },
+          {
+            "name": "region",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "clinic_id"
+      }
+    }
+  ]
+}

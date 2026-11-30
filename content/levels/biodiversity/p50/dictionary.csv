@@ -1,0 +1,6 @@
+column,description,unit,type
+date,Day of the count,ISO 8601 date,date
+common_name,Common name of the bird species as noted in the field,none,text
+count,Number of individuals counted,individuals,integer
+latitude,Latitude of the counting point,decimal degrees,number
+longitude,Longitude of the counting point,decimal degrees,number

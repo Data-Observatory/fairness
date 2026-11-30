@@ -1,0 +1,53 @@
+effort:
+  low:
+    en: Low effort
+    es: Esfuerzo bajo
+  medium:
+    en: Medium effort
+    es: Esfuerzo medio
+  high:
+    en: High effort
+    es: Esfuerzo alto
+stages:
+  - percent: 0
+    name:
+      en: Raw
+      es: Sin tratar
+    summary:
+      en: 'A data table shared as it came out of the work: short headers, no units, no description. Someone outside the project has to guess what it means.'
+      es: 'Una tabla de datos compartida tal como salió del trabajo: encabezados cortos, sin unidades ni descripción. Una persona ajena al proyecto debe adivinar qué significa.'
+  - percent: 10
+    name:
+      en: Named and signed
+      es: Con nombre y autoría
+    summary:
+      en: The file has a descriptive name and a short note with the title, author, date and contact. The data are still hard to interpret.
+      es: El archivo tiene un nombre descriptivo y una nota breve con el título, la autoría, la fecha y el contacto. Los datos siguen siendo difíciles de interpretar.
+  - percent: 30
+    name:
+      en: Documented
+      es: Documentado
+    summary:
+      en: A README describes the files, the columns with their units and how the data were collected, and the table is readable. A README is a modest form of metadata, but it already helps a reader.
+      es: Un README describe los archivos, las columnas con sus unidades y cómo se recogieron los datos, y la tabla es legible. Un README es una forma modesta de metadatos, pero ya ayuda a quien lee.
+  - percent: 50
+    name:
+      en: Described with standards
+      es: Descrito con estándares
+    summary:
+      en: Structured metadata, a data dictionary, a licence and a stable address. A person or a program can find out what the data are and under which terms they can be reused.
+      es: Metadatos estructurados, un diccionario de datos, una licencia y una dirección estable. Una persona o un programa puede saber qué son los datos y con qué condiciones pueden reutilizarse.
+  - percent: 80
+    name:
+      en: Identified and linked
+      es: Identificado y vinculado
+    summary:
+      en: A persistent identifier, identified authors, columns and units linked to controlled vocabularies, and richer metadata. Other people and systems can cite, find and combine the data.
+      es: Un identificador persistente, personas autoras identificadas, columnas y unidades vinculadas a vocabularios controlados, y metadatos más ricos. Otras personas y sistemas pueden citar, encontrar y combinar los datos.
+  - percent: 100
+    name:
+      en: Comprehensive
+      es: Integral
+    summary:
+      en: Formal schemas, checksums, provenance, linked tables, documented access and versions. The package is described so that machines can process it with little human help.
+      es: Esquemas formales, sumas de verificación, procedencia, tablas vinculadas, acceso documentado y versiones. El paquete está descrito de modo que las máquinas puedan procesarlo con poca ayuda humana.

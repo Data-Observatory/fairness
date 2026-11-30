@@ -1,0 +1,19 @@
+# Provenance of the dataset (synthetic example for a FAIR workshop)
+dataset: Blood pressure readings at two community clinics, April 2021
+activities:
+  - id: collection
+    description: One reading per visit with an automatic cuff, seated, after five minutes of rest. No real person took part.
+    agent: Example Data Group
+    date: 2021-04-03/2021-04-05
+  - id: de_identification
+    description: Participant names were replaced by codes (P001, P002, ...) and exact ages by ten-year groups.
+    software: A spreadsheet program
+  - id: cleaning
+    description: Headers were renamed, dates were converted to ISO 8601 and the code -1 was replaced by a blank cell.
+    software: A spreadsheet program
+  - id: quality_control
+    description: Values outside the valid range of dictionary.csv get qc_flag 1, blank cells get qc_flag 3, all others get 0.
+    software: A short script (invented, version 0.1)
+  - id: publication
+    description: The files were deposited at the landing page given in metadata.json.
+    agent: Example Data Group

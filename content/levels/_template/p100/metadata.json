@@ -1,0 +1,104 @@
+{
+  "title": "Example measurements, 2021",
+  "identifier": "10.5072/fairlevels.example.2021",
+  "identifier_type": "DOI",
+  "identifier_note": "FAKE DOI for the workshop, does not resolve",
+  "creators": [
+    {
+      "name": "Example, A.",
+      "orcid": "0000-0000-0000-0001",
+      "orcid_note": "FAKE ORCID-style id for the workshop, does not belong to a person",
+      "affiliation": "Example Data Group"
+    }
+  ],
+  "publisher": "Example Data Group",
+  "publication_year": 2021,
+  "version": "1.0.0",
+  "description": "A tiny synthetic table of invented measurements.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "example",
+    "template"
+  ],
+  "subjects": [
+    {
+      "label": "Measured value",
+      "term": "EXV:measured_value",
+      "term_uri": "https://vocab.example.org/example/measured_value"
+    }
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "spatial_coverage": "Not applicable (template)",
+  "temporal_coverage": "2021-04-03/2021-04-04",
+  "methods": "Describe, in one or two sentences, how the values were collected (invented for this example).",
+  "landing_page": "https://data.example.org/example/measurements-2021",
+  "contact": "contact@example.org",
+  "funding": "None (synthetic example)",
+  "related_identifiers": [],
+  "note": "Synthetic example for a FAIR workshop",
+  "version_history": [
+    {
+      "version": "1.0.0",
+      "date": "2021-04-30",
+      "change": "First release"
+    }
+  ],
+  "files": [
+    {
+      "path": "example_measurements_2021.csv",
+      "role": "data",
+      "media_type": "text/csv",
+      "bytes": 64,
+      "sha256": "38d84028c8a29905a02f5936b637f5d2515bfb6fc456eb65d29d07aaa38d3531"
+    },
+    {
+      "path": "README.md",
+      "role": "readme",
+      "media_type": "text/markdown",
+      "bytes": 1289,
+      "sha256": "d05454da5e00fd7dae1788d8d2d3a90b76e311abe72b36afdf898e963e9a29bf"
+    },
+    {
+      "path": "provenance.yaml",
+      "role": "metadata",
+      "media_type": "application/yaml",
+      "bytes": 346,
+      "sha256": "f04e7373a93f720736fe5d1470d31c5891fde53f3adc8f089de048410a66a063"
+    },
+    {
+      "path": "dictionary.csv",
+      "role": "dictionary",
+      "media_type": "text/csv",
+      "bytes": 564,
+      "sha256": "d11ec874c6c7b5546f2d71b7f0c0a7ecfc7d2c74a042f8c583eef03ac20864a7"
+    },
+    {
+      "path": "LICENSE.txt",
+      "role": "license",
+      "media_type": "text/plain",
+      "bytes": 450,
+      "sha256": "33a2fc7b507634b39efe7b0aeaa87b75d8eebe6eef68c119b83454d95a89d90d"
+    }
+  ],
+  "files_note": "metadata.json is not listed because a file cannot hold its own checksum",
+  "provenance": "provenance.yaml",
+  "conformance": [
+    {
+      "standard": "ISO 8601 dates",
+      "scope": "date"
+    }
+  ],
+  "access": {
+    "protocol": "HTTPS",
+    "endpoint": "https://data.example.org/api/example/measurements-2021",
+    "authentication": "none",
+    "metadata_formats": [
+      "application/json"
+    ]
+  },
+  "rights_statement": "Open under CC-BY-4.0. Synthetic data: no rights of third parties are involved."
+}

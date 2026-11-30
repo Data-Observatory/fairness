@@ -1,0 +1,130 @@
+{
+  "title": "Bird counts along a walking transect, April 2021",
+  "identifier": "10.5072/fairlevels.biodiversity.2021",
+  "identifier_type": "DOI",
+  "identifier_note": "FAKE DOI for the workshop, does not resolve",
+  "creators": [
+    {
+      "name": "Example, C.",
+      "orcid": "0000-0000-0000-0002",
+      "orcid_note": "FAKE ORCID-style id for the workshop, does not belong to a person",
+      "affiliation": "Example Data Group"
+    }
+  ],
+  "publisher": "Example Data Group",
+  "publication_year": 2021,
+  "version": "1.0.0",
+  "description": "Counts of birds at three points of a fictional walking transect on two days. The records are invented.",
+  "resource_type": "Dataset",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "birds",
+    "transect count",
+    "survey"
+  ],
+  "subjects": [
+    {
+      "label": "Scientific name",
+      "term": "dwc:scientificName"
+    },
+    {
+      "label": "Individual count",
+      "term": "dwc:individualCount"
+    }
+  ],
+  "language": "en",
+  "formats": [
+    "text/csv"
+  ],
+  "spatial_coverage": "Three counting points on a fictional transect",
+  "temporal_coverage": "2021-04-03/2021-04-10",
+  "methods": "Birds were counted by eye for ten minutes at each of three points on each day (invented for this example).",
+  "landing_page": "https://data.example.org/biodiversity/bird-counts-2021",
+  "contact": "birds@example.org",
+  "funding": "None (synthetic example)",
+  "related_identifiers": [],
+  "note": "Synthetic example for a FAIR workshop",
+  "version_history": [
+    {
+      "version": "1.0.0",
+      "date": "2021-04-30",
+      "change": "First release"
+    }
+  ],
+  "files": [
+    {
+      "path": "bird_counts_transect_2021-04.csv",
+      "role": "data",
+      "media_type": "text/csv",
+      "bytes": 675,
+      "sha256": "3116f8429c81944ddd2c1451d7f9bd85555545b92b9bcd00ea3f96651f25cc20"
+    },
+    {
+      "path": "events.csv",
+      "role": "data",
+      "media_type": "text/csv",
+      "bytes": 250,
+      "sha256": "6c335dc5e73ad25d009311a9f195d8374026d5e3ff4ecbd35819eb32870587fd"
+    },
+    {
+      "path": "README.md",
+      "role": "readme",
+      "media_type": "text/markdown",
+      "bytes": 1865,
+      "sha256": "6af18a7169bcf4d6ce3283053e5434dbf03a393574bf13ffe764c760b4519fef"
+    },
+    {
+      "path": "metadata.xml",
+      "role": "metadata",
+      "media_type": "application/xml",
+      "bytes": 1533,
+      "sha256": "c68c2ddee22eda75103564d1325d6295270bbc692a61992361d6846c6dc43723"
+    },
+    {
+      "path": "provenance.yaml",
+      "role": "metadata",
+      "media_type": "application/yaml",
+      "bytes": 871,
+      "sha256": "cdd525af54c4c22decd50a8eb5ac9872b6a7c622c12023d1efe6c39cb3ce6e1f"
+    },
+    {
+      "path": "dictionary.csv",
+      "role": "dictionary",
+      "media_type": "text/csv",
+      "bytes": 873,
+      "sha256": "d70c3e94273956ba563a06234ac5ba463838254418566194b8c6559336d55427"
+    },
+    {
+      "path": "LICENSE.txt",
+      "role": "license",
+      "media_type": "text/plain",
+      "bytes": 450,
+      "sha256": "33a2fc7b507634b39efe7b0aeaa87b75d8eebe6eef68c119b83454d95a89d90d"
+    }
+  ],
+  "files_note": "metadata.json is not listed because a file cannot hold its own checksum",
+  "provenance": "provenance.yaml",
+  "conformance": [
+    {
+      "standard": "Darwin Core terms",
+      "file": "dictionary.csv"
+    },
+    {
+      "standard": "ISO 8601 dates",
+      "scope": "eventDate"
+    },
+    {
+      "standard": "Simplified XML description",
+      "file": "metadata.xml"
+    }
+  ],
+  "access": {
+    "protocol": "HTTPS",
+    "endpoint": "https://data.example.org/api/biodiversity/bird-counts-2021",
+    "authentication": "none",
+    "metadata_formats": [
+      "application/json"
+    ]
+  },
+  "rights_statement": "Open under CC-BY-4.0. Synthetic data: no rights of third parties are involved."
+}
