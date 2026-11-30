@@ -24,7 +24,9 @@ export const load = () => {
 		features: {
 			wizard: site.features.wizard,
 			finderTable: site.features.finderTable,
-			compare: site.features.compare
+			compare: site.features.compare,
+			// The page needs both the flag and the content/levels folder.
+			levels: site.features.levels !== false && content.levels !== undefined
 		}
 	};
 };

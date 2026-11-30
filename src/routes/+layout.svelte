@@ -26,6 +26,9 @@
 		...(data.features.wizard
 			? [{ href: localized(resolve('/wizard')), label: m.nav_wizard(), routeId: '/wizard' }]
 			: []),
+		...(data.features.levels
+			? [{ href: localized(resolve('/levels')), label: m.nav_levels(), routeId: '/levels' }]
+			: []),
 		{ href: localized(resolve('/about')), label: m.nav_about(), routeId: '/about' }
 	]);
 

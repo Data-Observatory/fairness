@@ -9,6 +9,7 @@ export const load = () => {
 		view: buildHomeView(content, getLocale(), new Date(__BUILD_DATE__)),
 		// The link to the guided finder follows the feature flag (the route itself stays prerendered).
 		wizard: content.site.features.wizard,
-		compare: content.site.features.compare
+		compare: content.site.features.compare,
+		levels: content.site.features.levels !== false && content.levels !== undefined
 	};
 };

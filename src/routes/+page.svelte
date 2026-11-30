@@ -155,6 +155,18 @@
 			</p>
 		{/if}
 
+		{#if data.levels}
+			<p class="mt-4 max-w-3xl text-sm print:hidden">
+				<a
+					href={localized(resolve('/levels'))}
+					data-testid="levels-link"
+					class="text-blue-700 underline decoration-blue-700/40 underline-offset-2 hover:text-blue-900"
+				>
+					{m.levels_link_home()}
+				</a>
+			</p>
+		{/if}
+
 		{#if view.finder}
 			<FinderTable rows={view.finder} wizard={data.wizard} />
 		{/if}

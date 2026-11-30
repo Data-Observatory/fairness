@@ -58,7 +58,9 @@ if (failures.length === 0) {
 		'en/changelog.html',
 		'es/changelog.html',
 		'en/compare.html',
-		'es/compare.html'
+		'es/compare.html',
+		'en/levels.html',
+		'es/levels.html'
 	];
 	for (const page of [...pages, toolPage]) {
 		if (!existsSync(join(outDir, page))) fail(`missing ${page}`);
@@ -73,6 +75,8 @@ if (failures.length === 0) {
 		'changelog.html',
 		'compare',
 		'compare.html',
+		'levels',
+		'levels.html',
 		'tools'
 	]) {
 		if (existsSync(join(outDir, leftover))) fail(`unlocalized ${leftover} must be removed`);

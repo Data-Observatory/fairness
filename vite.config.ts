@@ -46,6 +46,8 @@ export default defineConfig({
 					'/es/changelog',
 					'/en/compare',
 					'/es/compare',
+					'/en/levels',
+					'/es/levels',
 					'/en/wizard',
 					'/es/wizard',
 					...toolIds.flatMap((id): `/${string}`[] => [`/en/tools/${id}`, `/es/tools/${id}`])
