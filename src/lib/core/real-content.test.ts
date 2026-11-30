@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getContent, loadContent, type Content } from './content';
+import { getContent, loadContent, rawContentFiles, type Content } from './content';
 import { buildChangelogView, lastUpdated } from './changelog';
 import { daysSince } from './freshness';
 import { buildToolView } from './view';
@@ -58,18 +58,6 @@ function urlsOf(item: Tool): { path: string; value: string }[] {
 	return urls;
 }
 
-function rawFiles(): Record<string, string> {
-	const modules = import.meta.glob('/content/**/*.yaml', { query: '?raw', eager: true }) as Record<
-		string,
-		{ default: string }
-	>;
-	const files: Record<string, string> = {};
-	for (const [path, module] of Object.entries(modules)) {
-		files[path.replace(/^\//, '')] = module.default;
-	}
-	return files;
-}
-
 describe('real content: loading and style', () => {
 	it('loads with no ContentError', () => {
 		expect(() => getContent()).not.toThrow();
@@ -86,7 +74,7 @@ describe('real content: loading and style', () => {
 	});
 
 	it('loading twice gives deep-equal results', () => {
-		const files = rawFiles();
+		const files = rawContentFiles();
 		expect(Object.keys(files).length).toBeGreaterThan(0);
 		const first = loadContent(files);
 		const second = loadContent(files);
