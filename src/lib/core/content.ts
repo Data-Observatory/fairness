@@ -488,10 +488,11 @@ export function loadContent(files: Record<string, string>, options: LoadOptions 
 
 let cached: Content | undefined;
 
-/** Loads the real YAML files under content/ bundled at build time. Throws ContentError when invalid. */
-export function getContent(): Content {
-	if (cached) return cached;
-	// The YAML files, plus the dataset files of the FAIR levels (read as text, never run).
+/**
+ * The real files under content/, bundled at build time and keyed like `content/site.yaml`: the YAML
+ * files, plus the dataset files of the FAIR levels (read as text, never run).
+ */
+export function rawContentFiles(): Record<string, string> {
 	const modules = import.meta.glob(
 		['/content/**/*.yaml', '/content/levels/**/*.{csv,json,md,txt,xml}'],
 		{ query: '?raw', eager: true }
@@ -500,6 +501,12 @@ export function getContent(): Content {
 	for (const [path, module] of Object.entries(modules)) {
 		files[path.replace(/^\//, '')] = module.default;
 	}
-	cached = loadContent(files);
+	return files;
+}
+
+/** Loads the real content files bundled at build time. Throws ContentError when invalid. */
+export function getContent(): Content {
+	if (cached) return cached;
+	cached = loadContent(rawContentFiles());
 	return cached;
 }
