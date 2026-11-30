@@ -12,7 +12,8 @@ const PAGES = [
 	'/tools/f-uji',
 	'/tools/fair-enough',
 	'/wizard',
-	'/compare'
+	'/compare',
+	'/levels'
 ];
 
 test.describe('footer on every page', () => {

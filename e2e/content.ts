@@ -75,6 +75,7 @@ export const loadSite = () =>
 			statusFilter: boolean;
 			wizard: boolean;
 			compare: boolean;
+			levels?: boolean;
 		};
 	};
 
@@ -191,3 +192,46 @@ export function wizardMatches(answers: Answers): Tool[] {
 /** Number of tools an option would match given the other answers (its own question ignored). */
 export const optionCount = (answers: Answers, questionId: string, optionId: string): number =>
 	wizardMatches({ ...answers, [questionId]: [optionId] }).length;
+
+// FAIR levels (content/levels): generic stages in levels.yaml, one folder per domain.
+
+export type LevelStage = { percent: number; name: Localized; summary: Localized };
+export type LevelFile = { path: string; kind: string; caption: Localized; replaces?: string };
+export type LevelChange = {
+	text: Localized;
+	effort: 'low' | 'medium' | 'high';
+	work: Localized;
+	tools?: string[];
+	files?: string[];
+};
+export type LevelDomain = {
+	id: string;
+	name: Localized;
+	description: Localized;
+	stages: Record<string, { files: LevelFile[]; changes?: LevelChange[] }>;
+};
+
+export const stageId = (percent: number) => `p${String(percent).padStart(2, '0')}`;
+
+export const loadLevelStages = () =>
+	(read('levels', 'levels.yaml') as { stages: LevelStage[] }).stages.map((stage) => ({
+		...stage,
+		id: stageId(stage.percent)
+	}));
+
+export const loadLevelEffort = () =>
+	(read('levels', 'levels.yaml') as { effort: Record<'low' | 'medium' | 'high', Localized> })
+		.effort;
+
+/** Domains in id order (folders starting with an underscore are templates). */
+export function loadLevelDomains(): LevelDomain[] {
+	return readdirSync(join(root, 'levels'), { withFileTypes: true })
+		.filter((entry) => entry.isDirectory() && !entry.name.startsWith('_'))
+		.map((entry) => entry.name)
+		.sort()
+		.map((name) => read('levels', name, 'domain.yaml') as LevelDomain);
+}
+
+/** The text of a dataset file of a stage. */
+export const loadLevelFile = (domain: string, stage: string, path: string): string =>
+	readFileSync(join(root, 'levels', domain, stage, path), 'utf8');

@@ -23,7 +23,9 @@ test.describe('axe at 375x812', () => {
 		'/en/wizard',
 		'/en/wizard?level=advanced&target=dataset',
 		'/en/compare',
-		'/es/compare'
+		'/es/compare',
+		'/en/levels',
+		'/es/levels'
 	]) {
 		test(`${url} has no violations`, async ({ page }) => {
 			await page.goto(url);

@@ -14,7 +14,8 @@ const CASES = [
 	{ path: '/changelog', label: 'changelog' },
 	{ path: '/tools/f-uji', label: 'tool detail' },
 	{ path: '/wizard', label: 'guided finder' },
-	{ path: '/compare', label: 'comparison' }
+	{ path: '/compare', label: 'comparison' },
+	{ path: '/levels', label: 'FAIR levels' }
 ];
 
 for (const locale of LOCALES) {

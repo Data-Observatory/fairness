@@ -99,6 +99,12 @@ export async function expectRealPage(page: Page, url: string): Promise<void> {
 			page.locator('[data-testid=compare-picker], [data-testid=compare-noscript]').first()
 		).toBeVisible();
 		await expect(page.locator('[data-testid=caveats]')).toBeVisible();
+	} else if (/^\/(en|es)\/levels$/.test(path)) {
+		// The controls (after hydration) or the JavaScript-disabled block.
+		await expect(
+			page.locator('[data-testid=levels-controls], [data-testid=levels-noscript]').first()
+		).toBeVisible();
+		await expect(page.locator('[data-testid=levels-banner]')).toBeVisible();
 	} else if (/^\/(en|es)\/wizard$/.test(path)) {
 		// A question (simple or advanced), the results view, or the JavaScript-disabled block:
 		// which one depends on the query string and on JavaScript.

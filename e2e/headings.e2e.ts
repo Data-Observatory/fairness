@@ -13,6 +13,8 @@ test.describe('heading levels', () => {
 		'/es/wizard',
 		'/en/compare',
 		'/es/compare',
+		'/en/levels',
+		'/es/levels',
 		'/en/compare?tools=f-uji,fair-enough,fair-eva',
 		'/en/wizard?level=advanced&target=dataset',
 		'/en/wizard?target=dataset&input=doi&step=results'

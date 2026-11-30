@@ -20,6 +20,9 @@ test.describe('mobile viewport 375x812', () => {
 		'/en/wizard',
 		'/en/wizard?level=advanced',
 		'/en/compare',
+		'/en/levels',
+		'/es/levels',
+		'/en/levels?domain=health&stage=p100&a=p00&b=p100',
 		'/en/compare?tools=f-uji,fair-enough,fair-eva',
 		'/es/compare?tools=f-uji,fair-enough,fair-eva',
 		'/es/wizard'
