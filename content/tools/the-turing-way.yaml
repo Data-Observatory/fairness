@@ -28,7 +28,7 @@ status_note:
   es: >-
     Manual general de ciencia de datos: FAIR es un tema entre muchos. La descripción y la licencia
     provienen de la página de inicio y del capítulo sobre FAIR, leídas el 2026-11-02.
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: The FAIR Principles (chapter of The Turing Way)
     url: https://book.the-turing-way.org/reproducible-research/rdm/rdm-fair/

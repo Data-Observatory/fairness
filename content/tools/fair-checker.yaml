@@ -37,7 +37,17 @@ source_code: https://github.com/IFB-ElixirFr/FAIR-checker
 self_hostable: true
 license: MIT
 status: available
-last_verified: 2026-11-02
+status_note:
+  en: >-
+    On 2026-12-03 the home page said the service had been shut down after a cyber attack on 30
+    November 2026 and was back online. The Check page listed 12 metrics, accepted a URL or a DOI and
+    offered an export button. No evaluation was run.
+  es: >-
+    El 2026-12-03 la página de inicio indicaba que el servicio se había cerrado tras un ciberataque
+    el 30 de noviembre de 2026 y que volvía a estar en línea. La página de comprobación listaba 12
+    métricas, aceptaba una URL o un DOI y ofrecía un botón de exportación. No se ejecutó ninguna
+    evaluación.
+last_verified: 2026-12-03
 references:
   - title: 'FAIR-Checker: supporting digital resource findability and reuse with Knowledge Graphs and Semantic Web standards (Journal of Biomedical Semantics, 2023)'
     url: https://doi.org/10.1186/s13326-023-00289-5

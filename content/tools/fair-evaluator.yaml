@@ -28,7 +28,7 @@ output:
 api:
   available: true
   url: https://w3id.org/FAIR_Evaluator/interface
-status: available
+status: unverified
 status_note:
   en: >-
     On 2026-10-25 the host fair-evaluator.semanticscience.org did not resolve (curl error 6). The
@@ -39,7 +39,13 @@ status_note:
     FAIR Evaluator. None of the pages opened states that FAIR Champion replaces it. On 2026-11-02 the
     front-end configuration still set the same backend, the backend entry page and the list of collections
     responded, and the front-end maintenance notice was switched off in its configuration. No new
-    evaluation was run on that date.
+    evaluation was run on that date. On 2026-12-03 the front-end loaded and its configuration still
+    set the same backend, but requests to the backend (port 7171) and the link check of
+    https://w3id.org/FAIR_Evaluator and https://w3id.org/FAIR_Evaluator/interface timed out, from
+    two different networks, so the backend and the 36 collections could not be confirmed. The
+    landing page text says the Evaluator will be taken offline for a short time, although the
+    maintenance flags in the configuration are off. The status changed from available to unverified
+    for that reason.
   es: >-
     El 2026-10-25 el servidor fair-evaluator.semanticscience.org no se resolvió (error 6 de curl).
     La interfaz web se cargó y su script (scripts/controllers/configCtrl.js) fija el backend en
@@ -50,7 +56,14 @@ status_note:
     reemplace. El 2026-11-02 la configuración de la interfaz web seguía fijando el mismo backend, la
     página de entrada del backend y la lista de colecciones respondieron, y el aviso de mantenimiento de
     la interfaz estaba desactivado en su configuración. Ese día no se ejecutó ninguna evaluación nueva.
-last_verified: 2026-11-02
+    El 2026-12-03 la interfaz web se cargó y su configuración seguía fijando el mismo backend, pero
+    las solicitudes al backend (puerto 7171) y la comprobación de enlaces de
+    https://w3id.org/FAIR_Evaluator y https://w3id.org/FAIR_Evaluator/interface agotaron el tiempo de
+    espera, desde dos redes distintas, por lo que no se pudieron confirmar el backend ni las 36
+    colecciones. El texto de la página de inicio indica que el Evaluator se dejará fuera de línea por
+    un breve periodo, aunque los indicadores de mantenimiento de la configuración están desactivados.
+    El estado pasó de disponible a no verificado por ese motivo.
+last_verified: 2026-12-03
 references:
   - title: FAIR Evaluator front-end source code (GitHub, MIT license)
     url: https://github.com/FAIRsharing/FAIR-Evaluator-FrontEnd

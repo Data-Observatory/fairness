@@ -9,12 +9,12 @@ operator:
   url: https://github.com/markwilkinson
 summary:
   en: >-
-    FAIR Champion runs FAIR Metric Tests registered in the OSTrails Test Registry, and Benchmark
+    FAIR Champion runs FAIR Metric Tests from its registry of tests, and Benchmark
     Quality Assessments built from them, against a digital object identified by its GUID (a URL,
     a DOI or another resolvable identifier). Its README describes it as an evolution of the FAIR
     Evaluator.
   es: >-
-    FAIR Champion ejecuta FAIR Metric Tests registradas en el OSTrails Test Registry, y
+    FAIR Champion ejecuta FAIR Metric Tests de su registro de pruebas, y
     Benchmark Quality Assessments construidas con ellas, sobre un objeto digital
     identificado por su GUID (una URL, un DOI u otro identificador resoluble). Su README lo
     describe como una evolución de FAIR Evaluator.
@@ -40,7 +40,7 @@ source_code: https://github.com/markwilkinson/FAIR-Champion
 self_hostable: true
 license: MIT
 status: available
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: FAIR Champion README (GitHub)
     url: https://github.com/markwilkinson/FAIR-Champion

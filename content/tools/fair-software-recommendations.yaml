@@ -18,7 +18,7 @@ summary:
     Center y DANS.
 frameworks: [fair_software_recommendations]
 status: available
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: About fair-software.eu
     url: https://fair-software.eu/about/

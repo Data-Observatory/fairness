@@ -50,7 +50,7 @@ status_note:
     0.14.2 se instaló en un entorno aislado y se ejecutó el 2026-11-02 sobre un repositorio público
     de GitHub: devolvió un resultado por recomendación y un resumen de cumplimiento. Cubre
     github.com y gitlab.com, no las instancias de GitLab autoalojadas.
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: howfairis README (GitHub)
     url: https://github.com/fair-software/howfairis

@@ -38,14 +38,16 @@ license: GPL-3
 status: available
 status_note:
   en: >-
-    Checked on 2026-11-02 from the CRAN listing (version 0.2.0, published 2026-09-23), the README
+    Checked on 2026-12-03 from the CRAN listing (version 0.2.0, published 2026-09-23), the README
     and the GitHub repository (not archived, last push 2026-09-23). The package was not run. The
-    README marks its lifecycle as experimental.
+    README marks its lifecycle as experimental and states that the FRSM scores are heuristic and
+    not yet validated.
   es: >-
-    Verificado el 2026-11-02 a partir de la ficha en CRAN (versión 0.2.0, publicada el 2026-09-23),
+    Verificado el 2026-12-03 a partir de la ficha en CRAN (versión 0.2.0, publicada el 2026-09-23),
     del README y del repositorio de GitHub (no archivado, último push el 2026-09-23). El paquete no
-    se ejecutó. El README indica que su ciclo de vida es experimental.
-last_verified: 2026-11-02
+    se ejecutó. El README indica que su ciclo de vida es experimental y que las puntuaciones FRSM
+    son heurísticas y aún no están validadas.
+last_verified: 2026-12-03
 references:
   - title: rfair on CRAN
     url: https://cran.r-project.org/package=rfair

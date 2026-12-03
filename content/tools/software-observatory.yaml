@@ -40,13 +40,18 @@ status_note:
     On 2026-11-02 https://openebench.bsc.es/observatory answered with HTTP 200 and an Anubis bot
     check page, so the portal content could not be read. The summary comes from the arXiv paper of
     2025-10-07. The mode, the input and the output are taken from that paper and are not confirmed
-    on the portal.
+    on the portal. On 2026-12-03 the portal again showed an Anubis Access Denied page. The arXiv
+    abstract supports the summary but does not itself state the mode, the input or the output, and
+    the full paper was not re-read.
   es: >-
     El 2026-11-02 https://openebench.bsc.es/observatory respondió con HTTP 200 y una página de
     comprobación de bots de Anubis, por lo que no se pudo leer el contenido del portal. El resumen
     proviene del artículo de arXiv del 2025-10-07. El modo, la entrada y la salida se toman de ese
-    artículo y no están confirmados en el portal.
-last_verified: 2026-11-02
+    artículo y no están confirmados en el portal. El 2026-12-03 el portal volvió a mostrar una
+    página de acceso denegado de Anubis. El resumen del artículo de arXiv respalda el resumen de la
+    entrada, pero no indica por sí mismo el modo, la entrada ni la salida, y no se volvió a leer el
+    artículo completo.
+last_verified: 2026-12-03
 references:
   - title: 'The Software Observatory: aggregating and analysing software metadata for trend computation and FAIR assessment (arXiv, 2025)'
     url: https://arxiv.org/abs/2510.05705

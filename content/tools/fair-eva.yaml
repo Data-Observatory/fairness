@@ -48,7 +48,7 @@ status_note:
     El 2026-10-25 el repositorio de GitHub se cargó. La instancia de https://fair.csic.es mostró un
     aviso de mantenimiento (en español) en lugar del evaluador. El 2026-11-02 el repositorio se cargó de nuevo
     y la instancia de https://fair.csic.es siguió mostrando el mismo aviso de mantenimiento.
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: 'FAIR EVA: Bringing institutional multidisciplinary repositories into the FAIR picture (Scientific Data, 2023)'
     url: https://doi.org/10.1038/s41597-023-02652-8

@@ -18,7 +18,7 @@ summary:
     conjunta de la Research Data Alliance, FORCE11 y la Research Software Alliance.
 frameworks: [fair4rs]
 status: available
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: FAIR Principles for Research Software (FAIR4RS Principles), version 1.0 (Zenodo)
     url: https://doi.org/10.15497/RDA00068

@@ -5,19 +5,20 @@ section: frameworks
 name: FAIRsFAIR Data Object Assessment Metrics
 url: https://doi.org/10.5281/zenodo.15045911
 operator:
-  name: FAIRsFAIR and FAIR-IMPACT projects (Zenodo record by Robert Huber, University of Bremen)
+  name: Robert Huber, University of Bremen (author of the Zenodo record of version 0.8)
   url: https://doi.org/10.5281/zenodo.15045911
 summary:
   en: >-
     A specification of 17 minimum viable metrics for measuring how FAIR research data objects are.
-    Version 0.8 (March 2025) is a major revision of the 2020 FAIRsFAIR metrics.
+    Version 0.8 (March 2025) is a major revision of the earlier FAIRsFAIR metrics, whose versions
+    0.3 and 0.4 are listed in the references.
   es: >-
     Una especificación de 17 métricas mínimas viables para medir el grado FAIR de los objetos de
     datos de investigación. La versión 0.8 (marzo de 2025) es una revisión importante de las
-    métricas de FAIRsFAIR de 2020.
+    métricas anteriores de FAIRsFAIR, cuyas versiones 0.3 y 0.4 figuran en las referencias.
 frameworks: [fairsfair_metrics]
 status: available
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: FAIRsFAIR Data Object Assessment Metrics, version 0.8 (Zenodo)
     url: https://doi.org/10.5281/zenodo.15045911
@@ -28,7 +29,7 @@ references:
 metrics:
   checked: 2026-11-30
   citations:
-    - label: Zenodo, 2020
+    - label: Zenodo, 2025
       doi: 10.5281/zenodo.15045911
       count: 92
   downloads:

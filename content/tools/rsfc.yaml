@@ -40,14 +40,14 @@ license: MIT
 status: available
 status_note:
   en: >-
-    Checked on 2026-11-02 from the README, the PyPI listing (version 0.1.9, released 2026-08-21)
-    and the GitHub repository (not archived, last push 2026-10-05). The command was not run. The
-    README does not name the FAIR4RS Principles as the basis of the tests.
+    Checked on 2026-12-03 from the README, the PyPI listing (version 0.2.2, released 2026-11-11)
+    and the GitHub repository (not archived). The command was not run. The README does not name
+    the FAIR4RS Principles as the basis of the tests.
   es: >-
-    Verificado el 2026-11-02 a partir del README, de la ficha en PyPI (versión 0.1.9, publicada el
-    2026-08-21) y del repositorio de GitHub (no archivado, último push el 2026-10-05). El comando
-    no se ejecutó. El README no menciona los principios FAIR4RS como base de las pruebas.
-last_verified: 2026-11-02
+    Verificado el 2026-12-03 a partir del README, de la ficha en PyPI (versión 0.2.2, publicada el
+    2026-11-11) y del repositorio de GitHub (no archivado). El comando no se ejecutó. El README no
+    menciona los principios FAIR4RS como base de las pruebas.
+last_verified: 2026-12-03
 references:
   - title: RSFC README (GitHub)
     url: https://github.com/oeg-upm/rsfc

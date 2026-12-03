@@ -36,7 +36,7 @@ status_note:
     Verificado el 2026-11-02 mediante el registro de Zenodo de la versión 2.0 (publicada el
     2022-04-07), que contiene el informe en PDF y la plantilla en XLSX. No se abrió el archivo de
     la plantilla.
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: Report on a maturity model towards FAIR data in FAIR repositories (D4.6), version 2.0 (Zenodo)
     url: https://doi.org/10.5281/zenodo.6699520

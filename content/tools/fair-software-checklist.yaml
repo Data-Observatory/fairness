@@ -43,7 +43,7 @@ status_note:
   es: >-
     El 2026-11-02 la página de inicio redirigió en el navegador a la versión v0.2 de la lista, cuyas
     15 preguntas se leyeron. La página de ARDC indica que la lista se basa en los principios FAIR4RS.
-last_verified: 2026-11-02
+last_verified: 2026-12-03
 references:
   - title: FAIR Software Checklist (ARDC)
     url: https://ardc.edu.au/resource/fair-software-checklist/

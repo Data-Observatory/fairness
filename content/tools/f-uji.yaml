@@ -27,17 +27,26 @@ frameworks: [fairsfair_metrics]
 output:
   en: >-
     A web report with the FAIR level, the scores aggregated for the principles and the outcome of
-    each metric test, downloadable as JSON.
+    each metric test. The API returns the result as JSON.
   es: >-
     Un informe web con el nivel FAIR, las puntuaciones agregadas por principio y el resultado de
-    cada prueba de métrica, descargable en JSON.
+    cada prueba de métrica. La API devuelve el resultado en JSON.
 api:
   available: true
 source_code: https://github.com/pangaea-data-publisher/fuji
 self_hostable: true
 license: MIT
 status: available
-last_verified: 2026-11-02
+status_note:
+  en: >-
+    Checked on 2026-12-03 from the web form, the documentation and the GitHub repository. The
+    service was not run. The README states the MIT license for versions up to and including v4.0.0
+    and says nothing about later versions; the LICENSE file on the main branch is MIT.
+  es: >-
+    Verificado el 2026-12-03 a partir del formulario web, de la documentación y del repositorio de
+    GitHub. El servicio no se ejecutó. El README indica la licencia MIT para las versiones hasta la
+    v4.0.0 inclusive y no dice nada de las posteriores; el archivo LICENSE de la rama principal es MIT.
+last_verified: 2026-12-03
 references:
   - title: F-UJI documents and publications
     url: https://www.f-uji.net/index.php?action=docs
