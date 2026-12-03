@@ -30,6 +30,23 @@ const card = (view: ReturnType<typeof buildHomeView>, id: string) => {
 	return found;
 };
 
+describe('buildHomeView: resource count', () => {
+	it('counts the resources listed in the sections, for the link that jumps to the list', () => {
+		const content = fixture();
+		const view = buildHomeView(content, 'en', FIXTURE_TODAY);
+		expect(view.resourceCount).toBe(allCards(view).length);
+		expect(view.resourceCount).toBe(content.tools.length);
+		expect(view.resourceCount).toBeGreaterThan(0);
+	});
+
+	it('is the same in every locale', () => {
+		const content = fixture();
+		const es = buildHomeView(content, 'es', FIXTURE_TODAY).resourceCount;
+		expect(es).toBeGreaterThan(0);
+		expect(es).toBe(buildHomeView(content, 'en', FIXTURE_TODAY).resourceCount);
+	});
+});
+
 describe('buildHomeView: site texts per locale', () => {
 	it('takes site name, tagline and caveats from the content in each locale', () => {
 		const content = fixture();
