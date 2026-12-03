@@ -292,7 +292,7 @@ test.describe('guided finder: link to the levels', () => {
 
 	const sentence: Record<Locale, RegExp> = {
 		en: /^To see what moving up a level involves, see the FAIR levels\.$/,
-		es: /^Para ver qué implica pasar a un nivel superior, consulte los niveles FAIR\.$/
+		es: /^Para ver qué implica pasar al siguiente nivel, consulte los niveles FAIR\.$/
 	};
 
 	for (const locale of LOCALES) {
