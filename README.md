@@ -93,7 +93,13 @@ FAIR maturity levels (approx. 0, 10, 30, 50, 80 and 100%), with the files of eac
 changed between levels, an effort tag for each change, and a comparison of any two levels. The
 percentages are references, not FAIR scores: FAIR has no official 0-100 scale. See `specs.md`,
 section 5.9. `features.levels` in `content/site.yaml` shows or hides the navigation item and the
-home link.
+home card.
+
+The home page leads to it with a card under the title (next to the card for the guided finder and a
+link that jumps to the list). Tool pages list the steps of the examples that mention the tool, the
+levels page ends with a next step block (the guided finder and the resources named in the steps
+shown), and the guided finder results link to the levels. All of it is derived from the levels
+content: adding a domain needs no change here. See `specs.md`, section 6.
 
 ### How to add a domain
 

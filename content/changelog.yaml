@@ -2,6 +2,10 @@
 # privacy and consent. Not for code refactors. Newest first; several entries may share a date.
 # Add the date as YYYY-MM-DD, the text in both languages, and optionally the ids of the entries
 # (files in content/tools) the change refers to.
+- date: 2026-12-03
+  text:
+    en: The home page now starts with two choices, finding tools with the guided finder and seeing what FAIR looks like at different levels, plus a link to the full list. Tool pages show where the FAIR levels examples mention them, and the levels page and the guided finder link to each other.
+    es: La página de inicio ahora comienza con dos opciones, encontrar herramientas con el buscador guiado y ver cómo es FAIR en distintos niveles, además de un enlace a la lista completa. Las páginas de las herramientas indican dónde las mencionan los ejemplos de niveles FAIR, y la página de niveles y el buscador guiado se enlazan entre sí.
 - date: 2026-11-30
   text:
     en: A page "FAIR levels" was added at /levels. It shows the same invented example dataset at six illustrative FAIR maturity levels, what changes between levels and how much work each step takes, and it compares any two levels. The percentages are references for a workshop, not FAIR scores.
