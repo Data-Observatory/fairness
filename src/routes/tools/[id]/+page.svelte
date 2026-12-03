@@ -6,6 +6,7 @@
 	import { compareQuery } from '$lib/core/compare-state';
 	import { withSearch } from '$lib/core/home-state';
 	import { FACT_LABELS } from '$lib/core/labels';
+	import { percentLabel } from '$lib/levels-labels';
 	import type { FactItem } from '$lib/core/view';
 	import { localized } from '$lib/i18n';
 	import * as m from '$lib/paraglide/messages';
@@ -34,6 +35,13 @@
 	);
 	const metricsNote = $derived(
 		m.detail_metrics_note({ sources: metricsSources, date: DATE_TOKEN }).split(DATE_TOKEN)
+	);
+
+	const levelSteps = $derived(
+		data.levelSteps.map((step) => ({
+			...step,
+			href: withSearch(localized(resolve('/levels')), step.query) as ResolvedPathname
+		}))
 	);
 
 	const linkClass = 'text-blue-700 underline underline-offset-2 break-words hover:text-blue-800';
@@ -165,6 +173,29 @@
 			</ul>
 		{/if}
 	{/each}
+
+	{#if levelSteps.length > 0}
+		<section data-testid="tool-levels" aria-labelledby="tool-levels-title">
+			<h2 id="tool-levels-title" class="mt-10 font-heading text-xl font-semibold text-zinc-900">
+				{m.detail_levels_title()}
+			</h2>
+			<p class="mt-2 text-sm text-zinc-700">{m.detail_levels_intro()}</p>
+			<ul class="mt-3 space-y-2 text-sm">
+				{#each levelSteps as step (`${step.domainId}/${step.stageId}/${step.text}`)}
+					<li class="break-words">
+						<a href={step.href} class={linkClass}>
+							{m.detail_levels_step({
+								domain: step.domainName,
+								level: step.stageIndex,
+								percent: percentLabel(step.percent)
+							})}
+						</a>
+						<span class="block text-zinc-700">{step.text}</span>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 
 	<p data-testid="last-verified" class="mt-6 text-sm text-zinc-700">
 		<span class="font-medium text-zinc-900">{m.detail_last_verified()}</span>

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { localized } from '$lib/i18n';
 	import type { ToolCard as ToolCardData } from '$lib/core/view';
 	import * as m from '$lib/paraglide/messages';
 	import ToolCard from './ToolCard.svelte';
@@ -9,6 +11,7 @@
 		summary,
 		showSummary = true,
 		focusTarget = false,
+		levels = false,
 		actions
 	}: {
 		cards: ToolCardData[];
@@ -17,6 +20,8 @@
 		/** Hidden on screen when false (the advanced level shows its answers in the controls). */
 		showSummary?: boolean;
 		focusTarget?: boolean;
+		/** Shows the link to the FAIR levels page (features.levels). */
+		levels?: boolean;
 		/** Buttons shown between the summary and the cards, hidden when printing. */
 		actions?: Snippet;
 	} = $props();
@@ -85,4 +90,15 @@
 			</li>
 		{/each}
 	</ul>
+	{#if levels}
+		<p class="mt-8 text-sm print:hidden">
+			<a
+				href={localized(resolve('/levels'))}
+				data-testid="wizard-levels-link"
+				class="text-blue-700 underline decoration-blue-700/40 underline-offset-2 hover:text-blue-900"
+			>
+				{m.wizard_levels_link()}
+			</a>
+		</p>
+	{/if}
 </section>

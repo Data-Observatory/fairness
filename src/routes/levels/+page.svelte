@@ -9,6 +9,7 @@
 	import LevelFile from '$lib/components/LevelFile.svelte';
 	import LevelProgress from '$lib/components/LevelProgress.svelte';
 	import { urlWithQuery } from '$lib/core/home-state';
+	import { toolsInChanges } from '$lib/core/levels-links';
 	import {
 		changesBetween,
 		compareDiff,
@@ -45,6 +46,11 @@
 		levels && domain && !same ? compareDiff(domain, levels, selection.a, selection.b) : []
 	);
 	const totals = $derived(effortCounts(steps.flatMap((step) => step.changes)));
+	// The resources named in the steps on the page: the changes into the stage that is shown and the
+	// changes of the steps being compared.
+	const nextTools = $derived(
+		toolsInChanges([...(stageEntry?.changes ?? []), ...steps.flatMap((step) => step.changes)])
+	);
 	const stageById = (id: string) => levels?.stages.find((item) => item.id === id);
 
 	onMount(() => {
@@ -333,5 +339,41 @@
 				</section>
 			</div>
 		{/if}
+
+		<section
+			data-testid="levels-next"
+			aria-labelledby="levels-next-title"
+			class="mt-12 max-w-3xl print:hidden"
+		>
+			<h2 id="levels-next-title" class="font-heading text-xl font-semibold text-zinc-900">
+				{m.levels_next_title()}
+			</h2>
+			{#if data.wizard}
+				<p class="mt-2 text-sm">
+					<a
+						href={localized(resolve('/wizard'))}
+						data-testid="levels-next-finder"
+						class="text-blue-700 underline decoration-blue-700/40 underline-offset-2 hover:text-blue-900"
+					>
+						{m.levels_next_finder()}
+					</a>
+				</p>
+			{/if}
+			{#if nextTools.length > 0}
+				<p class="mt-4 text-sm font-medium text-zinc-900">{m.levels_next_tools()}</p>
+				<ul data-testid="levels-next-tools" class="mt-2 space-y-1 text-sm">
+					{#each nextTools as tool (tool.id)}
+						<li>
+							<a
+								href={localized(resolve('/tools/[id]', { id: tool.id }))}
+								class="text-blue-700 underline decoration-blue-700/40 underline-offset-2 hover:text-blue-900"
+							>
+								{tool.name}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</section>
 	{/if}
 </div>

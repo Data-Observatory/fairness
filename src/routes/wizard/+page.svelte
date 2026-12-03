@@ -192,7 +192,7 @@
 					{m.wizard_clear()}
 				</button>
 			</div>
-			<WizardResults {cards} {summary} showSummary={false} />
+			<WizardResults {cards} {summary} showSummary={false} levels={data.levels} />
 		{:else if current}
 			<p data-testid="wizard-progress" class="mt-6 text-sm font-medium text-zinc-900 print:hidden">
 				{m.wizard_progress({ step, total })}
@@ -237,7 +237,7 @@
 				</button>
 			</div>
 		{:else}
-			<WizardResults {cards} {summary} focusTarget>
+			<WizardResults {cards} {summary} focusTarget levels={data.levels}>
 				{#snippet actions()}
 					<button
 						type="button"

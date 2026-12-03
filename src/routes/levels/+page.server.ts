@@ -8,6 +8,8 @@ export const load = () => {
 	const content = getContent();
 	return {
 		levels: buildLevelsPage(content, getLocale()),
+		// The link to the guided finder follows the feature flag (the route itself stays prerendered).
+		wizard: content.site.features.wizard,
 		contentUrl: `${content.site.repository}/tree/main/content/levels`
 	};
 };

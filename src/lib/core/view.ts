@@ -31,6 +31,8 @@ export type HomeView = {
 	shortName: string;
 	tagline: string;
 	caveats: string[];
+	/** Number of resources listed in the sections (the home page links to the list with it). */
+	resourceCount: number;
 	sections: {
 		id: string;
 		title: string;
@@ -172,20 +174,22 @@ function filterGroupsOf(content: Content, locale: Locale): HomeView['filterGroup
 export function buildHomeView(content: Content, locale: Locale, today: Date): HomeView {
 	const label = labeler(content, locale);
 	const toolName = new Map(content.tools.map((tool) => [tool.id, tool.name]));
+	const sections = content.sections.map((section) => ({
+		id: section.id,
+		title: text(section.title, locale),
+		intro: section.intro === undefined ? undefined : text(section.intro, locale),
+		collapsed: section.collapsed ?? false,
+		tools: content.tools
+			.filter((tool) => tool.section === section.id)
+			.map((tool) => cardOf(content, tool, locale, today, label))
+	}));
 	return {
 		siteName: text(content.site.name, locale),
 		shortName: text(content.site.shortName ?? content.site.name, locale),
 		tagline: text(content.site.tagline, locale),
 		caveats: content.caveats.map((item) => text(item.text, locale)),
-		sections: content.sections.map((section) => ({
-			id: section.id,
-			title: text(section.title, locale),
-			intro: section.intro === undefined ? undefined : text(section.intro, locale),
-			collapsed: section.collapsed ?? false,
-			tools: content.tools
-				.filter((tool) => tool.section === section.id)
-				.map((tool) => cardOf(content, tool, locale, today, label))
-		})),
+		resourceCount: sections.reduce((total, section) => total + section.tools.length, 0),
+		sections,
 		filterGroups: filterGroupsOf(content, locale),
 		finder: content.site.features.finderTable
 			? content.finder.rows.map((row) => ({

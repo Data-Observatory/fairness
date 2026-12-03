@@ -7,6 +7,7 @@
 	import CaveatBox from '$lib/components/CaveatBox.svelte';
 	import FilterBar from '$lib/components/FilterBar.svelte';
 	import FinderTable from '$lib/components/FinderTable.svelte';
+	import HomeStart from '$lib/components/HomeStart.svelte';
 	import SectionBlock from '$lib/components/SectionBlock.svelte';
 	import {
 		hasActiveSelection,
@@ -129,6 +130,10 @@
 			<p class="mx-auto mt-5 max-w-xl text-lg font-light text-zinc-700">{view.tagline}</p>
 		</section>
 
+		{#if data.wizard || data.levels}
+			<HomeStart wizard={data.wizard} levels={data.levels} count={view.resourceCount} />
+		{/if}
+
 		<CaveatBox caveats={view.caveats} headingLevel={2} />
 
 		<FilterBar
@@ -139,9 +144,11 @@
 			onclear={clear}
 		/>
 
-		{#each view.sections as section (section.id)}
-			<SectionBlock {section} {visible} {filterActive} />
-		{/each}
+		<div id="resources" class="scroll-mt-28">
+			{#each view.sections as section (section.id)}
+				<SectionBlock {section} {visible} {filterActive} />
+			{/each}
+		</div>
 
 		{#if data.compare}
 			<p class="mt-12 max-w-3xl text-sm print:hidden">
@@ -151,18 +158,6 @@
 					class="text-blue-700 underline decoration-blue-700/40 underline-offset-2 hover:text-blue-900"
 				>
 					{m.compare_link_home()}
-				</a>
-			</p>
-		{/if}
-
-		{#if data.levels}
-			<p class="mt-4 max-w-3xl text-sm print:hidden">
-				<a
-					href={localized(resolve('/levels'))}
-					data-testid="levels-link"
-					class="text-blue-700 underline decoration-blue-700/40 underline-offset-2 hover:text-blue-900"
-				>
-					{m.levels_link_home()}
 				</a>
 			</p>
 		{/if}
