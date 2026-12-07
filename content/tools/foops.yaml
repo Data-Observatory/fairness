@@ -64,10 +64,10 @@ metrics:
       doi: 10.5281/zenodo.14767999
       count: 7
   github:
-    stars: 27
+    stars: 28
     forks: 7
     contributors: 9
-    last_push: 2026-11-20
+    last_push: 2026-12-04
     last_release:
       tag: v0.4.0
       date: 2026-05-04

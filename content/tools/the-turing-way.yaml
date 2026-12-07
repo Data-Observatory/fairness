@@ -40,9 +40,9 @@ metrics:
       count: 24
   github:
     stars: 2208
-    forks: 791
-    contributors: 431
-    last_push: 2026-11-14
+    forks: 794
+    contributors: 434
+    last_push: 2026-12-04
     last_release:
       tag: v1.2.3
       date: 2025-04-14

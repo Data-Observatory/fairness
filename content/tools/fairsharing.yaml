@@ -31,8 +31,8 @@ references:
   - title: About FAIRsharing
     url: https://fairsharing.org/about
 metrics:
-  checked: 2026-11-30
+  checked: 2026-12-07
   citations:
     - label: Nature Biotechnology, 2019
       doi: 10.1038/s41587-019-0080-8
-      count: 474
+      count: 483

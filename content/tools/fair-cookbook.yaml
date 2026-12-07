@@ -33,11 +33,11 @@ references:
   - title: FAIRplus project
     url: https://fairplus-project.eu/
 metrics:
-  checked: 2026-11-30
+  checked: 2026-12-07
   citations:
     - label: Scientific Data, 2023
       doi: 10.1038/s41597-023-02166-3
-      count: 82
+      count: 84
   github:
     stars: 152
     forks: 65
