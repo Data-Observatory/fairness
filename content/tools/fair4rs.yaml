@@ -25,8 +25,8 @@ references:
   - title: Introducing the FAIR Principles for research software (Scientific Data, 2022)
     url: https://doi.org/10.1038/s41597-022-01710-x
 metrics:
-  checked: 2026-12-07
+  checked: 2026-12-14
   citations:
     - label: Scientific Data, 2022
       doi: 10.1038/s41597-022-01710-x
-      count: 768
+      count: 764

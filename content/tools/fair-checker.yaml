@@ -54,16 +54,16 @@ references:
   - title: FAIR-Checker source code and documentation (GitHub)
     url: https://github.com/IFB-ElixirFr/FAIR-checker
 metrics:
-  checked: 2026-12-07
+  checked: 2026-12-14
   citations:
     - label: J Biomed Semantics, 2023
       doi: 10.1186/s13326-023-00289-5
-      count: 81
+      count: 83
   github:
     stars: 29
     forks: 10
     contributors: 6
-    last_push: 2026-12-04
+    last_push: 2026-12-11
     last_release:
       tag: v1.3.5
       date: 2026-11-09

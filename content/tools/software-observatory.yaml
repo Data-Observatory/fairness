@@ -58,8 +58,8 @@ references:
   - title: FAIRsoft, a practical implementation of FAIR principles for research software (Bioinformatics, 2024)
     url: https://doi.org/10.1093/bioinformatics/btae464
 metrics:
-  checked: 2026-11-24
+  checked: 2026-12-14
   citations:
     - label: Bioinformatics, 2024
       doi: 10.1093/bioinformatics/btae464
-      count: 25
+      count: 26

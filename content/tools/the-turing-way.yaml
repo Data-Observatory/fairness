@@ -39,10 +39,10 @@ metrics:
       doi: 10.5281/zenodo.3403160
       count: 24
   github:
-    stars: 2208
-    forks: 794
-    contributors: 434
-    last_push: 2026-12-04
+    stars: 2216
+    forks: 796
+    contributors: 435
+    last_push: 2026-12-10
     last_release:
       tag: v1.2.3
       date: 2025-04-14

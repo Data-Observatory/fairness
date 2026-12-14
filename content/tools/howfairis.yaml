@@ -59,7 +59,7 @@ references:
   - title: fair-software.eu recommendations
     url: https://fair-software.eu/
 metrics:
-  checked: 2026-12-07
+  checked: 2026-12-14
   github:
     stars: 76
     forks: 29
@@ -71,5 +71,5 @@ metrics:
   downloads:
     - source: pypi
       package: howfairis
-      count: 3202
+      count: 3610
       period: last_30_days

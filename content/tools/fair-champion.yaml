@@ -47,9 +47,9 @@ references:
   - title: FAIR Champion API definition
     url: https://tools.ostrails.eu/champion/api
 metrics:
-  checked: 2026-12-07
+  checked: 2026-12-14
   github:
     stars: 3
     forks: 3
     contributors: 1
-    last_push: 2026-12-02
+    last_push: 2026-12-11
