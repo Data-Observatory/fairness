@@ -55,11 +55,11 @@ references:
   - title: FAIR EVA documentation in the source repository
     url: https://github.com/EOSC-synergy/FAIR_eva/blob/main/docs/index.md
 metrics:
-  checked: 2026-11-30
+  checked: 2026-12-21
   citations:
     - label: Scientific Data, 2023
       doi: 10.1038/s41597-023-02652-8
-      count: 33
+      count: 40
   github:
     stars: 7
     forks: 12

@@ -25,7 +25,7 @@ references:
   - title: Object Type and Discipline-Specific Harmonisation of FAIR Assessment Metrics, a FAIR-IMPACT reflections paper (Zenodo)
     url: https://doi.org/10.5281/zenodo.15303089
 metrics:
-  checked: 2026-12-14
+  checked: 2026-12-21
   citations:
     - label: Zenodo, 2023
       doi: 10.5281/zenodo.7784120
@@ -36,5 +36,5 @@ metrics:
   downloads:
     - source: zenodo
       record: '15303089'
-      count: 347
+      count: 350
       period: total

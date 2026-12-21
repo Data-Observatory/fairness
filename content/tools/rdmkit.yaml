@@ -32,11 +32,11 @@ references:
   - title: About RDMkit
     url: https://rdmkit.elixir-europe.org/about
 metrics:
-  checked: 2026-12-14
+  checked: 2026-12-21
   citations:
     - label: Patterns, 2025
       doi: 10.1016/j.patter.2025.101345
-      count: 12
+      count: 17
   github:
     stars: 120
     forks: 167

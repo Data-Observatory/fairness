@@ -43,13 +43,13 @@ references:
   - title: CoreTrustSeal+FAIRenabling Capability Maturity Model (FAIRsFAIR)
     url: https://fairsfair.eu/node/797
 metrics:
-  checked: 2026-12-14
+  checked: 2026-12-21
   citations:
     - label: Zenodo, 2022
       doi: 10.5281/zenodo.6699520
-      count: 9
+      count: 12
   downloads:
     - source: zenodo
       record: '6699520'
-      count: 2745
+      count: 2763
       period: total

@@ -56,17 +56,17 @@ references:
   - title: EVERSE research software quality indicators (GitHub)
     url: https://github.com/EVERSE-ResearchSoftware/indicators
 metrics:
-  checked: 2026-12-14
+  checked: 2026-12-21
   github:
     stars: 4
     forks: 6
     contributors: 6
-    last_push: 2026-12-11
+    last_push: 2026-12-17
     last_release:
-      tag: v0.2.3
-      date: 2026-12-11
+      tag: v0.2.4
+      date: 2026-12-17
   downloads:
     - source: pypi
       package: rsfc
-      count: 192
+      count: 334
       period: last_30_days

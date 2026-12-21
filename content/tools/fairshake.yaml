@@ -41,11 +41,11 @@ references:
   - title: FAIRshake documentation
     url: https://fairshake.cloud/documentation/
 metrics:
-  checked: 2026-11-30
+  checked: 2026-12-21
   citations:
     - label: Cell Systems, 2019
       doi: 10.1016/j.cels.2019.09.011
-      count: 101
+      count: 108
   github:
     stars: 10
     forks: 7
