@@ -27,7 +27,7 @@ references:
   - title: FAIRsFAIR Data Object Assessment Metrics, version 0.4, 17 metrics (Zenodo)
     url: https://doi.org/10.5281/zenodo.4081213
 metrics:
-  checked: 2026-12-21
+  checked: 2026-12-28
   citations:
     - label: Zenodo, 2025
       doi: 10.5281/zenodo.15045911
@@ -35,5 +35,5 @@ metrics:
   downloads:
     - source: zenodo
       record: '15045911'
-      count: 17532
+      count: 17561
       period: total
