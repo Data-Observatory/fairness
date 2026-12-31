@@ -45,7 +45,6 @@ const REQUIRED_TOOL_IDS = [
 ];
 const SECTION_IDS = ['datasets', 'other-objects', 'frameworks', 'directories', 'guides'];
 const FINDER_INPUTS = ['doi', 'landing_page_url', 'code_repository_url', 'metadata_file', 'none'];
-const MAX_AGE_DAYS = 30;
 
 function urlsOf(item: Tool): { path: string; value: string }[] {
 	const urls: { path: string; value: string }[] = [{ path: 'url', value: item.url }];
@@ -192,8 +191,9 @@ describe('real content: tool fields', () => {
 		}
 	});
 
-	it('has last_verified today or earlier and not older than 30 days', () => {
-		const { tools } = content();
+	it('has last_verified today or earlier and not older than verification.staleAfterDays', () => {
+		const { tools, site } = content();
+		const maxAgeDays = site.verification.staleAfterDays;
 		const today = new Date();
 		expect(tools.length).toBeGreaterThan(0);
 		for (const item of tools) {
@@ -203,7 +203,7 @@ describe('real content: tool fields', () => {
 				`${item.id} last_verified ${item.last_verified} is in the future`
 			).toBeGreaterThanOrEqual(0);
 			expect(age, `${item.id} last_verified ${item.last_verified} is too old`).toBeLessThanOrEqual(
-				MAX_AGE_DAYS
+				maxAgeDays
 			);
 		}
 	});
